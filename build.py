@@ -123,7 +123,7 @@ def header(cur=""):
     msub = "".join('<a href="/%s/">%s</a>' % (s["slug"], e(s["name"])) for s in SERVICES)
     marea = "".join('<a href="/roofers/%s/">Roofers %s</a>' % (c["slug"], c["name"]) for c in COUNTIES)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<div class="strip"><div class="wrap"><span><b>★★★★★</b> 5-star rated on Google</span><span class="hide-s">{e(BIZ["hours"])}</span><span class="hide-s">Dublin &amp; all of Leinster</span></div></div>
+<div class="strip"><div class="wrap"><span><b>★★★★★</b> 5-star rated on Google</span><span class="hide-s">{e(BIZ["hours"])}</span><span class="hide-s">Dublin &amp; 18 counties</span></div></div>
 <header class="hdr"><div class="wrap">
 {logo()}
 <nav class="nav" aria-label="Main">
@@ -183,7 +183,7 @@ def quote_section(heading="Tell us what the roof is doing", sub=None, place="", 
 <li><a href="{TEL}"><i>{ICON["phone"]}</i><span><small>Call or text</small>{BIZ["phone_display"]}</span></a></li>
 <li><a href="{WA}" rel="noopener" target="_blank"><i>{ICON["wa"]}</i><span><small>WhatsApp, send photos</small>Message us on WhatsApp</span></a></li>
 <li><a href="mailto:{BIZ["email"]}"><i>{ICON["mail"]}</i><span><small>Email</small>{BIZ["email"]}</span></a></li>
-<li><a href="/roofers/"><i>{ICON["clock"]}</i><span><small>{e(BIZ["hours"])}</small>Dublin &amp; 10 surrounding counties</span></a></li>
+<li><a href="/roofers/"><i>{ICON["clock"]}</i><span><small>{e(BIZ["hours"])}</small>Dublin &amp; 18 counties</span></a></li>
 </ul></div>
 <div class="rv">{quote_form("quote-2", "Get your free quote", None, place, svc)}</div></div></section>'''
 
@@ -193,7 +193,7 @@ def footer():
     ar = "".join('<li><a href="/roofers/%s/">Roofers %s</a></li>' % (c["slug"], c["name"]) for c in COUNTIES)
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
-<div>{logo("div")}<p>Roofing, guttering and roofline work across Dublin and Leinster. Repairs, re-roofs, slate, tile, flat roofs, chimneys and leadwork, done to a standard you can see from the street.</p>
+<div>{logo("div")}<p>Roofing, guttering and roofline work across Dublin, Leinster, Connacht, Cavan and Monaghan. Repairs, re-roofs, slate, tile, flat roofs, chimneys and leadwork, done to a standard you can see from the street.</p>
 <p><a href="{BIZ["facebook"]}" rel="noopener" target="_blank">Facebook</a> · <a href="{BIZ["google_ie"]}" rel="noopener" target="_blank">Google reviews</a></p></div>
 <div><h4>Services</h4><ul>{sv}</ul></div>
 <div><h4>Areas</h4><ul>{ar}<li><a href="/roofers/">All towns we cover</a></li></ul></div>
@@ -458,13 +458,13 @@ def build_home():
     total = sum(len(c["towns"]) for c in COUNTIES)
     words = ["Roof repairs", "New roofs", "Natural slate", "Flat roofs", "Chimneys", "Leadwork", "Guttering", "Fascia &amp; soffit", "Roof windows", "Storm damage"]
     mq = "".join("<span>%s</span>" % w for w in words)
-    body = hero(None, "Roofers · Dublin &amp; Leinster", 'Dublin roofers <span class="g">raising the standard</span>',
+    body = hero(None, "Roofers · Dublin &amp; 18 Counties", 'Dublin roofers <span class="g">raising the standard</span>',
                 "Roof repairs, new roofs, slate, flat roofs, chimneys, guttering and fascia. Clayton Conroy Roofing &amp; Guttering finds the real cause, gives you a fixed price in writing and sends you photos of the finished job.",
                 50)
     body += f'<div class="marq" aria-hidden="true"><div>{mq}{mq}</div></div>'
     body += diagram_section()
     body += f'''<section><div class="wrap">
-<div class="sec-head rv"><div><span class="eyebrow">What we do</span><h2>Every part of the roof, <span class="g">one crew</span></h2></div><p>From a single slipped slate to a full strip and re-roof. Domestic and commercial, period houses and new builds, across Dublin and ten counties around it.</p></div>
+<div class="sec-head rv"><div><span class="eyebrow">What we do</span><h2>Every part of the roof, <span class="g">one crew</span></h2></div><p>From a single slipped slate to a full strip and re-roof. Domestic and commercial, period houses and new builds, across Dublin and 17 more counties.</p></div>
 {svc_cards()}
 </div></section>'''
     body += f'''<section class="paper2"><div class="wrap">
@@ -477,7 +477,7 @@ def build_home():
     body += f'''<section class="dark"><div class="wrap">
 <div class="sec-head rv"><div><span class="eyebrow">Why Clayton Conroy</span><h2>A standard you can <span class="g">see from the street</span></h2></div><p>"Raising the standard" is on the side of the van, so we had better mean it. This is what it means in practice.</p></div>
 <div class="why rv">
-<div><b class="g">11</b><h3>Counties</h3><p>All of Dublin plus Wicklow, Kildare, Meath, Louth and the midlands.</p></div>
+<div><b class="g">18</b><h3>Counties</h3><p>All of Dublin plus Leinster, the midlands, Cavan, Monaghan and the West out to Galway, Mayo and Sligo.</p></div>
 <div><b class="g">{total}</b><h3>Towns covered</h3><p>From Dublin 1 to Roscommon Town. If you are on the list, we come to you.</p></div>
 <div><b class="g">7</b><h3>Days a week</h3><p>Open every day, with emergency callouts around the clock.</p></div>
 <div><b class="g">1</b><h3>Standard</h3><p>The same care on a single slate as on a whole roof.</p></div>
@@ -490,14 +490,14 @@ def build_home():
 <p style="margin-top:26px"><a class="btn btn-line on-light" href="/our-work/">See all our work</a></p>
 </div></section>'''
     body += f'''<section class="paper2"><div class="wrap">
-<div class="sec-head rv"><div><span class="eyebrow">Areas we cover</span><h2>Based in Dublin. <span class="g">On roofs across Leinster.</span></h2></div><p>Pick your county to see every town we cover and what we most often fix there.</p></div>
+<div class="sec-head rv"><div><span class="eyebrow">Areas we cover</span><h2>Based in Dublin. <span class="g">On roofs across 18 counties.</span></h2></div><p>Pick your county to see every town we cover and what we most often fix there.</p></div>
 {county_cards()}
 </div></section>'''
     body += reviews_section()
     body += f'''<section class="paper2"><div class="wrap two"><div class="rv"><span class="eyebrow">Questions</span><h2>Straight answers</h2><p class="lead">If yours is not here, ring us. You will get a person who works on roofs.</p></div><div class="rv">{faq_html(HOME_FAQS)}</div></div></section>'''
     body += quote_section()
     page("/", "Roofers Dublin | Roof Repairs, New Roofs & Guttering | Clayton Conroy",
-         "Clayton Conroy Roofing & Guttering. Dublin roofers for roof repairs, new roofs, slate, flat roofs, chimneys, guttering and fascia across Dublin and Leinster. Free written quotes, open 7 days.",
+         "Clayton Conroy Roofing & Guttering. Dublin roofers for roof repairs, new roofs, slate, flat roofs, chimneys, guttering and fascia across Dublin and 17 more counties. Free written quotes, open 7 days.",
          body, [faq_ld(HOME_FAQS)], cur="/", prio=1.0)
 
 
@@ -508,14 +508,14 @@ def build_services():
     for s in SERVICES:
         url = "/%s/" % s["slug"]
         trail = [("Home", "/"), (s["name"], url)]
-        body = hero(trail, s["kw"] + " · Dublin &amp; Leinster", e(s["h1"]), e(s["intro"][0]), s["hero"],
+        body = hero(trail, s["kw"] + " · Dublin &amp; 18 Counties", e(s["h1"]), e(s["intro"][0]), s["hero"],
                     form_h="Free quote for " + e(s["kw"].lower()), svc=s["name"])
         pics = by_cat(s["cats"], 5 if s["slug"] in STRICT else 8, s["slug"])
         if len(pics) < 8 and s["slug"] not in STRICT:
             pics += by_cat(["newroof", "repair", "slate"], 8 - len(pics), s["slug"], exclude=tuple(pics))
         body += f'''<section><div class="wrap two">
 <div class="prose rv"><span class="eyebrow">{e(s["name"])}</span><h2>What is going on up there</h2><p>{e(s["intro"][1])}</p>
-<p>We carry out {e(s["kw"].lower())} for homeowners, landlords and businesses across Dublin, Wicklow, Kildare, Meath, Louth and the midlands. Every job gets the same routine: a proper inspection, a fixed written price and photos of the finished work.</p>
+<p>We carry out {e(s["kw"].lower())} for homeowners, landlords and businesses across Dublin, Leinster, the midlands, Cavan, Monaghan, Galway, Mayo, Sligo, Leitrim and Roscommon. Every job gets the same routine: a proper inspection, a fixed written price and photos of the finished work.</p>
 <p><a class="btn btn-fire" href="#quote">Book a free inspection</a></p></div>
 <div class="rv"><h3 style="text-transform:uppercase;margin-bottom:16px">Signs you need us</h3><ul class="signs">{"".join("<li>%s</li>" % e(x) for x in s["signs"])}</ul></div>
 </div></section>'''
@@ -582,12 +582,12 @@ def build_areas():
         lis = "".join('<li><a href="/roofers/%s/%s/">%s</a></li>' % (c["slug"], slug(t), e(town_name(t))) for t, _ in c["towns"])
         blocks += f'<div class="rv" style="margin-bottom:46px"><h2 style="font-size:1.7rem"><a href="/roofers/{c["slug"]}/" style="text-decoration:none">Roofers in Co. {c["name"]} <span class="g">→</span></a></h2><ul class="towns">{lis}</ul></div>'
     total = sum(len(c["towns"]) for c in COUNTIES)
-    body = hero(trail, "Areas we cover", 'Roofers across <span class="g">Dublin &amp; Leinster</span>',
-                f"We are based in Dublin and work across 11 counties and {total} towns. Find yours below for local roofing information and a free quote.", 8)
+    body = hero(trail, "Areas we cover", 'Roofers across <span class="g">18 counties</span>',
+                f"We are based in Dublin and work across {len(COUNTIES)} counties and {total} towns. Find yours below for local roofing information and a free quote.", 8)
     body += f'<section><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">By county</span><h2>Choose your <span class="g">county</span></h2></div></div>{county_cards()}</div></section>'
     body += f'<section class="paper2"><div class="wrap">{blocks}</div></section>'
     body += quote_section()
-    page("/roofers/", "Areas We Cover | Roofers in Dublin & Leinster | Clayton Conroy",
+    page("/roofers/", "Areas We Cover | Roofers in Dublin & 18 Counties | Clayton Conroy",
          f"Clayton Conroy Roofing & Guttering covers {total} towns across Dublin, Wicklow, Kildare, Meath, Louth, Westmeath, Laois, Offaly, Longford, Cavan and Roscommon.",
          body, [crumbs_ld(trail)], cur="/roofers/", prio=0.8)
 
@@ -684,8 +684,9 @@ def build_areas():
             body += f'<section><div class="wrap rv"><span class="eyebrow">Nearby</span><h2 style="font-size:1.7rem">Also covering</h2><ul class="towns">{nl}</ul></div></section>'
             body += quote_section(f"Free roofing quote in {e(t)}", place=where)
             title = f"Roofers {t} | Roof Repairs {t}" + ("" if (is_pc or t.startswith("Dublin")) else ", Co. " + cn)
+            dupname = sum(town_name(x) == t for o in COUNTIES for x, _ in o["towns"]) > 1
             if len(title) > 62:
-                title = f"Roofers {t} | Roof Repairs {t}"
+                title = f"Roofers {t}, Co. {cn} | Roof Repairs" if dupname else f"Roofers {t} | Roof Repairs {t}"
             if len(title) > 62:
                 title = f"Roofers {t}, Co. {cn} | Roof Repairs"
             if len(title) <= 46:
@@ -883,8 +884,8 @@ def build_static():
     # about
     trail = [("Home", "/"), ("About", "/about/")]
     body = hero(trail, "About us", 'Roofers who think the <span class="g">details matter</span>',
-                "Clayton Conroy Roofing &amp; Guttering works on roofs across Dublin and Leinster. Same name on the van on every job, same standard on every roof.", 0,
-                chips=["Dublin based", "Dublin &amp; Leinster", "Domestic &amp; commercial", "Open 7 days"])
+                "Clayton Conroy Roofing &amp; Guttering works on roofs across Dublin and 17 more counties, from Wexford to Mayo. Same name on the van on every job, same standard on every roof.", 0,
+                chips=["Dublin based", "18 counties covered", "Domestic &amp; commercial", "Open 7 days"])
     body += f'''<section><div class="wrap two center">
 <div class="prose rv"><span class="eyebrow">Who we are</span><h2>Raising the standard is the <span class="g">whole idea</span></h2>
 <p>Roofing has a trust problem. Most people cannot see their own roof, so they cannot check what they are told is wrong with it or what was done to fix it. That makes it easy for poor work to hide.</p>
@@ -899,7 +900,7 @@ def build_static():
     body += f'<section><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">Where</span><h2>Areas we <span class="g">cover</span></h2></div></div>{county_cards()}</div></section>'
     body += quote_section()
     page("/about/", "About Clayton Conroy Roofing & Guttering | Dublin Roofers",
-         "About Clayton Conroy Roofing & Guttering. Dublin based roofers working across Leinster, with photos of every job, fixed written prices and work done to manufacturer standard.",
+         "About Clayton Conroy Roofing & Guttering. Dublin based roofers working across 18 counties, with photos of every job, fixed written prices and work done to manufacturer standard.",
          body, [crumbs_ld(trail), {"@type": "AboutPage", "url": BASE + "/about/", "name": "About " + BIZ["name"]}], cur="/about/", prio=0.7)
 
     # contact
@@ -908,9 +909,9 @@ def build_static():
                 "Ring, WhatsApp or send the form. For leaks and storm damage, call. It is the quickest way to get someone moving.", 21,
                 chips=["Call or text", "WhatsApp photos", "Free quotes", "Open 7 days"])
     body += quote_section("Get in touch")
-    body += f'<section><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">Areas</span><h2>Where we <span class="g">work</span></h2></div><p>Based in Dublin, covering 11 counties.</p></div>{county_cards()}</div></section>'
+    body += f'<section><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">Areas</span><h2>Where we <span class="g">work</span></h2></div><p>Based in Dublin, covering 18 counties.</p></div>{county_cards()}</div></section>'
     page("/contact/", "Contact Clayton Conroy Roofing & Guttering | Free Roofing Quotes Dublin",
-         "Contact Clayton Conroy Roofing & Guttering for a free written roofing quote in Dublin and Leinster. Call, WhatsApp or send the form. Open 7 days with 24/7 callouts.",
+         "Contact Clayton Conroy Roofing & Guttering for a free written roofing quote in Dublin and 17 more counties. Call, WhatsApp or send the form. Open 7 days with 24/7 callouts.",
          body, [crumbs_ld(trail), {"@type": "ContactPage", "url": BASE + "/contact/"}], cur="/contact/", prio=0.7)
 
     # privacy
