@@ -23,6 +23,12 @@ BIZ = {
     "site_url": "https://claytonconroyroofing.ie",
     # Web3Forms access key. Leave empty and the form sends by WhatsApp / email instead.
     "web3forms_key": "94c68dde-b1dc-4781-897d-d28ab3503288",
+    # Google tracking. Leave empty until the IDs exist; nothing loads while they are empty.
+    "ga4_id": "",              # e.g. G-XXXXXXXXXX
+    "google_ads_id": "",       # e.g. AW-1234567890
+    "ads_label_form": "",      # conversion label for "quote form sent"
+    "ads_label_call": "",      # conversion label for "tapped call"
+    "ads_label_whatsapp": "",  # conversion label for "tapped WhatsApp"
 }
 
 # ------------------------------------------------------------------ photos

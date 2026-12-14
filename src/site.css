@@ -429,3 +429,44 @@ section{padding:clamp(64px,9vw,120px) 0;position:relative}
 .qf .note .gr{display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none}
 .qf .note .gg{width:16px;height:16px;display:inline-grid;place-items:center}
 .qf .note .gg svg{width:100%;height:100%}
+
+/* hero slideshow */
+.hero-bg img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;will-change:opacity,transform}
+.hero-bg img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.hero-bg img.on{animation:none}}
+.hero-badge{display:flex;width:fit-content;max-width:100%;margin-bottom:16px}
+
+/* smooth page changes */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .22s ease both}
+::view-transition-new(root){animation:vt-in .38s ease both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+@keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main{animation:pagein .45s ease both}
+@media (prefers-reduced-motion:reduce){main{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* orange line under the header and beside the logo strapline */
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--grad)}
+.logo small::before,.logo small::after{background:var(--grad);height:2px;width:22px}
+
+/* phone field error */
+.qf .tel.bad{border-color:#c0300a;box-shadow:0 0 0 3px rgba(192,48,10,.15)}
+
+/* mobile menu call button */
+.mnav .btn{display:flex;justify-content:center;align-items:center;text-align:center;font-size:1rem;padding:0 16px;min-height:54px;border-bottom:0}
+
+/* phones: form visible straight away */
+@media (max-width:680px){
+  .hero{padding-top:18px}
+  .hero .wrap{gap:14px}
+  .hero-badge{margin-bottom:10px;font-size:.84rem;padding:5px 12px 5px 6px}
+  .hero h1{margin-bottom:0;font-size:clamp(1.55rem,7.4vw,2.1rem)}
+  .hero h1.long{font-size:clamp(1.35rem,6.2vw,1.8rem)}
+  .hero-form{margin-top:0}
+  .hero .crumbs{margin-bottom:8px}
+}
+/* long town names (Newtownmountkennedy etc.) never push the page sideways */
+h1,h2,h3,.btn{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:680px){.btn{white-space:normal;text-align:center;line-height:1.2}}

@@ -42,10 +42,10 @@ def build_images():
         im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
         name = "%s-%02d" % (slug(cap)[:40], pid)
         sizes = []
-        for w in (480, 900, 1500):
-            if w > im.width and sizes:
-                break
+        for w in (480, 900, 1500, 2000):
             ww = min(w, im.width)
+            if ww in sizes:
+                break
             dst = os.path.join(OUT, "img", "%s-%d.webp" % (name, ww))
             if not os.path.exists(dst):
                 r = im.resize((ww, round(im.height * ww / im.width)), Image.LANCZOS)
@@ -161,7 +161,7 @@ def quote_form(fid, heading="Get your free quote", sub=None, place="", svc=""):
 <div class="qf-body">
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="row"><div><label for="{f}-name">Name</label><input id="{f}-name" name="name" autocomplete="name" placeholder="Your name" required></div>
-<div><label for="{f}-phone">Phone</label><div class="tel"><span class="cc" aria-hidden="true">+353</span><input id="{f}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="85 123 4567" aria-label="Phone number, after +353" required></div></div></div>
+<div><label for="{f}-phone">Phone</label><div class="tel"><span class="cc" aria-hidden="true">+353</span><input id="{f}-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="851234567" aria-label="Phone number, 9 digits after +353" required></div></div></div>
 <div><label for="{f}-email">Email (optional)</label><input id="{f}-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com"></div>
 <div class="row"><div><label for="{f}-area">Town / area</label><input id="{f}-area" name="area" value="{e(place)}" placeholder="e.g. Swords" autocomplete="address-level2"></div>
 <div><label for="{f}-svc">What do you need?</label><select id="{f}-svc" name="service">{opts}</select></div></div>
@@ -244,6 +244,15 @@ def crumbs_html(trail):
 PAGES = []  # (url, priority)
 
 
+def tracking():
+    ids = [x for x in (BIZ.get("ga4_id"), BIZ.get("google_ads_id")) if x]
+    if not ids:
+        return ""
+    cfg = json.dumps({"ads": BIZ.get("google_ads_id", ""), "form": BIZ.get("ads_label_form", ""), "call": BIZ.get("ads_label_call", ""), "wa": BIZ.get("ads_label_whatsapp", "")})
+    return ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());%swindow.CCR=%s</script>'
+            % (ids[0], "".join('gtag("config","%s");' % i for i in ids), cfg))
+
+
 def page(url, title, desc, body, ld=None, cur="", prio=0.6, og=None, noindex=False):
     graph = [business_ld(), {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": BIZ["name"], "publisher": {"@id": BASE + "/#business"}}]
     graph += ld or []
@@ -268,7 +277,9 @@ def page(url, title, desc, body, ld=None, cur="", prio=0.6, og=None, noindex=Fal
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VER}">
+<script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/img/*"}}}}]}},"eagerness":"moderate"}}]}}</script>
 <script type="application/ld+json">{ldjson}</script>
+{tracking()}
 </head>
 <body>
 {header(cur)}
@@ -289,11 +300,31 @@ def band(text="Got a leak, a loose slate or a roof you are not sure about?"):
     return f'<div class="band"><div class="wrap"><h2>{text}</h2><div class="cta-row"><a class="btn" href="{TEL}">{ICON["phone"]}Call {BIZ["phone_display"]}</a><a class="btn btn-line" href="#quote">Get a free quote</a></div></div></div>'
 
 
-def hero(trail, eyebrow, h1, lead, photo, chips=None, extra="", form_h="Get your free quote", place="", svc="", sub=None):
+SLIDES = [47, 44, 50, 36, 12, 25, 8, 46, 5, 16]   # wide, clean shots that work behind the hero text
+
+
+def hero_slide(pid):
+    """A later slideshow frame: not downloaded until the page has loaded."""
+    USED.add(pid)
+    m = IMG[pid]
+    srcset = ", ".join("/img/%s-%d.webp %dw" % (m["name"], s, s) for s in m["sizes"])
+    return '<img data-src="%s" data-srcset="%s" sizes="100vw" width="%d" height="%d" alt="" aria-hidden="true" decoding="async">' % (big(pid), srcset, m["w"], m["h"])
+
+
+def hero(trail, eyebrow, h1, lead, photo, chips=None, extra="", form_h="Get your free quote", place="", svc="", sub=None, nslides=3):
     chips = chips or ["Free written quotes", "Open 7 days", "24/7 emergency callouts", "Photos of every job"]
     fresh()
-    return f'''<section class="hero dark"><div class="hero-bg">{img(photo, "100vw", eager=True)}</div><div class="wrap">
-<div class="hero-copy">{crumbs_html(trail) if trail else ""}<a class="hero-badge" href="{BIZ["google_ie"]}" target="_blank" rel="noopener"><span class="gg">{ICON["google"]}</span><span class="stars">★★★★★</span> 5-star rated on Google</a><br><span class="eyebrow">{eyebrow}</span><h1{' class="long"' if len(re.sub("<.*?>","",h1))>34 else ""}>{h1}</h1><p class="lead">{lead}</p>
+    m0 = IMG[photo]
+    first = img(photo, "100vw", eager=True).replace("<img ", '<img class="on" ', 1).replace(
+        'src="/img/%s-%d.webp"' % (m0["name"], m0["sizes"][min(1, len(m0["sizes"]) - 1)]), 'src="%s"' % big(photo), 1)
+    strict = {"Guttering": ["gutter", "fascia"], "Fascia & Soffits": ["fascia", "gutter"]}.get(svc)
+    if strict:
+        more = by_cat(strict, 1, "slide" + svc)
+    else:
+        more = sorted([p for p in SLIDES if p not in USED and p in IMG], key=lambda p: h(str(photo) + place + svc + str(p)))[:nslides]
+    slides = first + "".join(hero_slide(p) for p in more)
+    return f'''<section class="hero dark"><div class="hero-bg">{slides}</div><div class="wrap">
+<div class="hero-copy">{crumbs_html(trail) if trail else ""}<a class="hero-badge" href="{BIZ["google_ie"]}" target="_blank" rel="noopener"><span class="gg">{ICON["google"]}</span><span class="stars">★★★★★</span> 5-star rated on Google</a><span class="eyebrow">{eyebrow}</span><h1{' class="long"' if len(re.sub("<.*?>","",h1))>34 else ""}>{h1}</h1><p class="lead">{lead}</p>
 <div class="cta-row"><a class="btn btn-fire" href="{TEL}">{ICON["phone"]}Call {BIZ["phone_display"]}</a><a class="btn btn-wa" href="{WA}" rel="noopener" target="_blank">{ICON["wa"]}WhatsApp us</a></div>
 <ul class="chips">{"".join("<li>%s</li>" % c for c in chips)}</ul></div>
 <div class="hero-form" id="quote">{quote_form("quote-form", form_h, sub, place, svc)}</div>
@@ -841,7 +872,7 @@ def build_static():
     order += [p for p in IMG if p not in order]
     flt = "".join('<button type="button" data-f="%s" aria-pressed="%s">%s</button>' % (k, "true" if k == "all" else "false", e(v)) for k, v in CAT_LABEL)
     body = hero(trail, "Our work", 'Real roofs. <span class="g">Our own photos.</span>',
-                "Every picture here was taken on one of our jobs. Finished roofs, and the stages in between that most roofers would rather you did not see.", 12)
+                "Every picture here was taken on one of our jobs. Finished roofs, and the stages in between that most roofers would rather you did not see.", 12, nslides=0)
     body += f'<section><div class="wrap"><div class="filters" role="group" aria-label="Filter photos">{flt}</div>{mason(order)}</div></section>'
     body += band("Want yours to look like these?") + quote_section()
     ld = [crumbs_ld(trail), {"@type": "ImageGallery", "name": "Roofing work by " + BIZ["name"], "url": BASE + "/our-work/",
