@@ -223,7 +223,7 @@ SERVICES = [
  dict(
   slug="fascia-soffits", name="Fascia & Soffits", kw="Fascia and soffit",
   blurb="Rotten timber out, new roofline in. uPVC fascia, soffit, bargeboards and dry verge.",
-  hero=1, cats=["fascia"],
+  hero=1, cats=["fascia", "gutter"],
   title="Fascia & Soffit Replacement Dublin | uPVC Roofline",
   desc="Fascia, soffit and bargeboard replacement across Dublin and Leinster. Rotten timber removed, rafter feet repaired, new uPVC roofline, eaves felt and guttering.",
   h1="Fascia and soffit, replaced properly not capped over",

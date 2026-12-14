@@ -470,14 +470,17 @@ def build_home():
          body, [faq_ld(HOME_FAQS)], cur="/", prio=1.0)
 
 
+STRICT = {"guttering", "fascia-soffits"}   # only ever show matching photos
+
+
 def build_services():
     for s in SERVICES:
         url = "/%s/" % s["slug"]
         trail = [("Home", "/"), (s["name"], url)]
         body = hero(trail, s["kw"] + " · Dublin &amp; Leinster", e(s["h1"]), e(s["intro"][0]), s["hero"],
                     form_h="Free quote for " + e(s["kw"].lower()), svc=s["name"])
-        pics = by_cat(s["cats"], 8, s["slug"])
-        if len(pics) < 8:
+        pics = by_cat(s["cats"], 5 if s["slug"] in STRICT else 8, s["slug"])
+        if len(pics) < 8 and s["slug"] not in STRICT:
             pics += by_cat(["newroof", "repair", "slate"], 8 - len(pics), s["slug"], exclude=tuple(pics))
         body += f'''<section><div class="wrap two">
 <div class="prose rv"><span class="eyebrow">{e(s["name"])}</span><h2>What is going on up there</h2><p>{e(s["intro"][1])}</p>
@@ -707,7 +710,7 @@ def build_local_services():
             tl = "".join('<li><a href="%s">%s %s</a></li>' % (tdest(t), e(kw), e(town_name(t))) for t, _ in c["towns"])
             lead = f"{e(s['blurb'])} Clayton Conroy Roofing &amp; Guttering carries out {e(kl)} right across {place}, with free written quotes and photos of every job."
             fresh()
-            body = hero(trail, f"{e(kw)} · {place}", f'{e(kw)} <span class="g">{cn}</span>', lead, s["hero"] if h(seed, 2) else by_cat(s["cats"], 1, seed)[0],
+            body = hero(trail, f"{e(kw)} · {place}", f'{e(kw)} <span class="g">{cn}</span>', lead, s["hero"] if (h(seed, 2) or ss in STRICT) else by_cat(s["cats"], 1, seed)[0],
                         form_h=f"Free quote for {e(kl)} in {cn}", place=place, svc=s["name"])
             body += f'''<section><div class="wrap two">
 <div class="prose rv"><span class="eyebrow">{e(kw)} in {cn}</span><h2>{e(kw)} across {place}</h2><p>{e(s["intro"][0])}</p><p>{e(s["intro"][1])}</p>
@@ -726,7 +729,7 @@ def build_local_services():
 <div class="cols3 rv">{"".join('<div class="box"><h3>%s</h3><p>%s</p></div>' % (e(a), e(b)) for a, b in s["body"])}</div>
 </div></section>'''
             body += f'''<section class="paper2"><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">Recent work</span><h2>{e(kw)} <span class="g">we have done</span></h2></div></div>
-<div class="rv">{mason(fill([], 8, cats=tuple(s["cats"]) + ("newroof", "repair", "slate"), seed=seed))}</div></div></section>'''
+<div class="rv">{mason(fill([], 5 if ss in STRICT else 8, cats=tuple(s["cats"]) + (() if ss in STRICT else ("newroof", "repair", "slate")), seed=seed))}</div></div></section>'''
             faqs = [(q, a) for q, a in s["faqs"]] + [("Do you cover all of %s?" % place, "Yes. We work across %s, including %s and the surrounding areas. If you are unsure, call us and ask." % (place, ", ".join(town_name(t) for t, _ in c["towns"][:4])))]
             body += band(f"Need {e(kl)} in {cn}?")
             body += f'<section><div class="wrap two"><div class="rv"><span class="eyebrow">Questions</span><h2>{e(kw)} {cn}: FAQ</h2></div><div class="rv">{faq_html(faqs)}</div></div></section>'
