@@ -422,3 +422,6 @@ section{padding:clamp(64px,9vw,120px) 0;position:relative}
 .qf .note::before{display:none}
 @media (max-width:680px){.qf .btn-submit{white-space:normal;font-size:.9rem;letter-spacing:0;padding:0 12px;line-height:1.2}}
 .ftr-base .made{color:#b0b5be;text-decoration:none}.ftr-base .made:hover{color:var(--amber);text-decoration:underline}
+
+.contact-lines span,.ftr a{overflow-wrap:anywhere;min-width:0}
+.two>*{min-width:0}

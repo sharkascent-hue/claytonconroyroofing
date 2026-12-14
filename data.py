@@ -9,17 +9,16 @@ BIZ = {
     "legal": "Clayton Conroy Roofing & Guttering Ltd",
     "short": "Clayton Conroy",
     "tagline": "Raising the Standard.",
-    # TODO(client): swap for the Irish number when confirmed
-    "phone_display": "085 765 8984",
-    "phone_tel": "+353857658984",
+    "phone_display": "085 178 2140",
+    "phone_tel": "+353851782140",
+    # WhatsApp only (not for calls)
     "whatsapp": "353857658984",
-    "email": "cconroyroofing@gmail.com",
+    "whatsapp_display": "085 765 8984",
+    "email": "claytonconroyroofing2015@gmail.com",
     "base": "Dublin",
     "hours": "Open 7 days · 24/7 emergency callouts",
     "facebook": "https://www.facebook.com/Conroyroofingltd/",
     "google_ie": "https://share.google/wp5W2f2srACUzaQn9",
-    "google_uk": "https://share.google/DiZZwN6g2a9Gu1kQ3",
-    "uk_site": "https://claytonconroyroofingandgutteringltd.co.uk/",
     # TODO(client): set to the real domain before launch (used in canonicals + sitemap)
     "site_url": "https://claytonconroyroofing.ie",
     # Web3Forms access key. Leave empty and the form sends by WhatsApp / email instead.
@@ -87,6 +86,7 @@ PHOTOS = {
     57: ("New natural slates being laid over orange breathable membrane", ["slate", "progress", "newroof"], "Slating in progress"),
     58: ("Scaffold on a bungalow with a roofer working at the ridge", ["team", "repair"], "Working at the ridge"),
     59: ("Roofer repairing the roof of a bay window", ["repair", "lead", "gutter"], "Bay roof repair"),
+    61: ("New white uPVC gutter fitted below lead step flashing and slate", ["gutter"], "New gutter run"),
     60: ("Old roof stripped back to felt and battens around a roof window", ["progress", "newroof", "window"], "Strip-off"),
 }
 LOW_RES = {13, 18, 20, 53}   # only ever shown small
@@ -202,7 +202,7 @@ SERVICES = [
  dict(
   slug="guttering", name="Guttering", kw="Guttering",
   blurb="Gutter repairs, cleaning and full replacement in uPVC, aluminium and cast iron. Water going where it should.",
-  hero=48, cats=["gutter", "fascia"],
+  hero=61, cats=["gutter", "fascia"],
   title="Gutter Repairs & Replacement Dublin | Clayton Conroy Guttering",
   desc="Gutter repairs, gutter cleaning and new guttering across Dublin and Leinster. Leaking joints, sagging runs, blocked downpipes, uPVC, aluminium and cast iron.",
   h1="Guttering that carries the water away",
@@ -223,7 +223,7 @@ SERVICES = [
  dict(
   slug="fascia-soffits", name="Fascia & Soffits", kw="Fascia and soffit",
   blurb="Rotten timber out, new roofline in. uPVC fascia, soffit, bargeboards and dry verge.",
-  hero=19, cats=["fascia"],
+  hero=1, cats=["fascia"],
   title="Fascia & Soffit Replacement Dublin | uPVC Roofline",
   desc="Fascia, soffit and bargeboard replacement across Dublin and Leinster. Rotten timber removed, rafter feet repaired, new uPVC roofline, eaves felt and guttering.",
   h1="Fascia and soffit, replaced properly not capped over",
@@ -454,5 +454,4 @@ HOME_FAQS = [
  ("Do you do small jobs?", "Yes. A single slipped slate or a leaking gutter joint is as welcome as a full re-roof. Small problems are the ones worth catching."),
  ("Do you offer emergency callouts?", "Yes. We are open seven days and take emergency calls around the clock for storm damage and active leaks."),
  ("How do I know if I need a repair or a new roof?", "If the damage is in one place and the rest of the roof is sound, repair it. If slates or tiles are failing all over, or the felt has perished, a re-roof is better value. We show you photos either way so you can see for yourself."),
- ("Do you work in the UK as well?", "Yes. Clayton Conroy Roofing & Guttering also operates in Manchester and Cheshire. This site is for our Irish customers."),
 ]

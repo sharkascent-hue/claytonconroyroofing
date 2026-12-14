@@ -180,7 +180,7 @@ def quote_section(heading="Tell us what the roof is doing", sub=None, place="", 
 <div class="rv"><span class="eyebrow">Free written quote</span><h2>{heading}</h2><p class="lead">{sub}</p>
 <ul class="contact-lines">
 <li><a href="{TEL}"><i>{ICON["phone"]}</i><span><small>Call or text</small>{BIZ["phone_display"]}</span></a></li>
-<li><a href="{WA}" rel="noopener" target="_blank"><i>{ICON["wa"]}</i><span><small>WhatsApp, send photos</small>Message us</span></a></li>
+<li><a href="{WA}" rel="noopener" target="_blank"><i>{ICON["wa"]}</i><span><small>WhatsApp only, send photos</small>{BIZ["whatsapp_display"]}</span></a></li>
 <li><a href="mailto:{BIZ["email"]}"><i>{ICON["mail"]}</i><span><small>Email</small>{BIZ["email"]}</span></a></li>
 <li><a href="/roofers/"><i>{ICON["clock"]}</i><span><small>{e(BIZ["hours"])}</small>Dublin &amp; 10 surrounding counties</span></a></li>
 </ul></div>
@@ -193,10 +193,10 @@ def footer():
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
 <div>{logo("div")}<p>Roofing, guttering and roofline work across Dublin and Leinster. Repairs, re-roofs, slate, tile, flat roofs, chimneys and leadwork, done to a standard you can see from the street.</p>
-<p><a href="{BIZ["facebook"]}" rel="noopener" target="_blank">Facebook</a> · <a href="{BIZ["google_ie"]}" rel="noopener" target="_blank">Google reviews</a> · <a href="{BIZ["uk_site"]}" rel="noopener" target="_blank">UK site</a></p></div>
+<p><a href="{BIZ["facebook"]}" rel="noopener" target="_blank">Facebook</a> · <a href="{BIZ["google_ie"]}" rel="noopener" target="_blank">Google reviews</a></p></div>
 <div><h4>Services</h4><ul>{sv}</ul></div>
 <div><h4>Areas</h4><ul>{ar}<li><a href="/roofers/">All towns we cover</a></li></ul></div>
-<div><h4>Contact</h4><ul><li><a href="{TEL}">{BIZ["phone_display"]}</a></li><li><a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a></li><li>Dublin, Ireland</li><li>{e(BIZ["hours"])}</li><li><a href="/our-work/">Our work</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="{TEL}">Call {BIZ["phone_display"]}</a></li><li><a href="{WA}" rel="noopener" target="_blank">WhatsApp {BIZ["whatsapp_display"]}</a></li><li><a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a></li><li>Dublin, Ireland</li><li>{e(BIZ["hours"])}</li><li><a href="/our-work/">Our work</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <div class="ftr-word" aria-hidden="true">Clayton Conroy</div>
 <div class="ftr-base"><span>© <span data-year>{datetime.date.today().year}</span> {e(BIZ["legal"])}. All rights reserved.</span><a class="made" href="https://almlabmarketing.com/" rel="noopener" target="_blank">Website by ALM Lab</a></div>
@@ -212,7 +212,7 @@ def business_ld():
         "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"},
         "areaServed": [{"@type": "AdministrativeArea", "name": "County " + c["name"]} for c in COUNTIES],
         "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"},
-        "sameAs": [BIZ["facebook"], BIZ["uk_site"]],
+        "sameAs": [BIZ["facebook"], BIZ["google_ie"]],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Roofing services", "itemListElement": [
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": BASE + "/" + s["slug"] + "/"}} for s in SERVICES]},
     }
@@ -359,14 +359,15 @@ def diagram_section():
 </div></section>'''
 
 
-def svc_cards(skip=None, limit=None, place=None):
+def svc_cards(skip=None, limit=None, place=None, county=None):
     out = ""
     items = [s for s in SERVICES if s["slug"] != skip][:limit]
     for i, s in enumerate(items):
         wide = " wide" if i in (0, 1) and len(items) > 6 else ""
         name = s["name"] + (" in " + place if place else "")
-        out += f'<a class="svc{wide} rv" href="/{s["slug"]}/">{img(s["hero"], "(max-width:680px) 100vw, (max-width:1040px) 50vw, 33vw")}<span class="go" aria-hidden="true">→</span><div><span class="n">0{i+1}</span><h3>{e(name)}</h3><p>{e(s["blurb"])}</p></div></a>' if i < 9 else \
-               f'<a class="svc{wide} rv" href="/{s["slug"]}/">{img(s["hero"], "(max-width:680px) 100vw, (max-width:1040px) 50vw, 33vw")}<span class="go" aria-hidden="true">→</span><div><span class="n">{i+1}</span><h3>{e(name)}</h3><p>{e(s["blurb"])}</p></div></a>'
+        href = "/%s/%s/" % (s["slug"], county) if county else "/%s/" % s["slug"]
+        out += f'<a class="svc{wide} rv" href="{href}">{img(s["hero"], "(max-width:680px) 100vw, (max-width:1040px) 50vw, 33vw")}<span class="go" aria-hidden="true">→</span><div><span class="n">0{i+1}</span><h3>{e(name)}</h3><p>{e(s["blurb"])}</p></div></a>' if i < 9 else \
+               f'<a class="svc{wide} rv" href="{href}">{img(s["hero"], "(max-width:680px) 100vw, (max-width:1040px) 50vw, 33vw")}<span class="go" aria-hidden="true">→</span><div><span class="n">{i+1}</span><h3>{e(name)}</h3><p>{e(s["blurb"])}</p></div></a>'
     return '<div class="svc-grid">%s</div>' % out
 
 
@@ -390,10 +391,9 @@ def mason(pids, lb=True):
 
 def reviews_section():
     return f'''<section><div class="wrap">
-<div class="sec-head rv"><div><span class="eyebrow">Reviews</span><h2>Do not take <span class="g">our word</span> for it</h2></div><p>We would rather you read what customers wrote themselves, on a page we do not control. Both of our Google profiles are public.</p></div>
+<div class="sec-head rv"><div><span class="eyebrow">Reviews</span><h2>Do not take <span class="g">our word</span> for it</h2></div><p>We would rather you read what customers wrote themselves, on a page we do not control. Our Google reviews are public.</p></div>
 <div class="rev rv">
-<a href="{BIZ["google_ie"]}" target="_blank" rel="noopener"><span class="gg" aria-hidden="true">G</span><span><span class="stars" aria-label="5 stars">★★★★★</span><b>Google reviews, Ireland</b><small>Read reviews from Irish customers →</small></span></a>
-<a href="{BIZ["google_uk"]}" target="_blank" rel="noopener"><span class="gg" aria-hidden="true">G</span><span><span class="stars" aria-label="5 stars">★★★★★</span><b>Google reviews, UK</b><small>Read reviews from Manchester &amp; Cheshire →</small></span></a>
+<a href="{BIZ["google_ie"]}" target="_blank" rel="noopener"><span class="gg" aria-hidden="true">G</span><span><span class="stars" aria-label="5 stars">★★★★★</span><b>Read our Google reviews</b><small>Real reviews from real customers →</small></span></a>
 </div></div></section>'''
 
 
@@ -440,7 +440,7 @@ def build_home():
 <div class="stages">
 <div class="stage rv"><figure>{img(60, "(max-width:680px) 100vw, 33vw")}</figure><h3>Stripped back</h3><p>Old slates and battens off, so we can see every rafter. Anything soft or split is cut out and replaced before we go any further.</p></div>
 <div class="stage rv"><figure>{img(52, "(max-width:680px) 100vw, 33vw")}</figure><h3>Membrane, battens, lead</h3><p>Breathable membrane, treated battens set to the right gauge and lead dressed into valleys and abutments. The part you never see again.</p></div>
-<div class="stage rv"><figure>{img(47, "(max-width:680px) 100vw, 33vw")}</figure><h3>Finished and sealed</h3><p>Slates or tiles laid to clean lines, ridges and hips fixed mechanically, gutters cleared and the site left tidy.</p></div>
+<div class="stage rv"><figure>{img(54, "(max-width:680px) 100vw, 33vw")}</figure><h3>Finished and sealed</h3><p>Slates or tiles laid to clean lines, ridges and hips fixed mechanically, gutters cleared and the site left tidy.</p></div>
 </div></div></div></section>'''
     body += f'''<section class="dark"><div class="wrap">
 <div class="sec-head rv"><div><span class="eyebrow">Why Clayton Conroy</span><h2>A standard you can <span class="g">see from the street</span></h2></div><p>"Raising the standard" is on the side of the van, so we had better mean it. This is what it means in practice.</p></div>
@@ -453,7 +453,7 @@ def build_home():
 <div style="margin-top:50px" class="rv">{std_list()}</div>
 </div></section>'''
     body += f'''<section><div class="wrap">
-<div class="sec-head rv"><div><span class="eyebrow">Our work</span><h2>Real roofs. <span class="g">Our photos.</span></h2></div><p>No stock images anywhere on this site. Every photo is a job we did.</p></div>
+<div class="sec-head rv"><div><span class="eyebrow">Our work</span><h2>Real roofs. <span class="g">Our photos.</span></h2></div></div>
 <div class="rv">{mason(fill([57, 5, 1, 21, 24, 16, 7, 44, 36, 54, 42, 50, 15, 27, 30, 40], 12, seed="home"))}</div>
 <p style="margin-top:26px"><a class="btn btn-line on-light" href="/our-work/">See all our work</a></p>
 </div></section>'''
@@ -497,7 +497,7 @@ def build_services():
 <div class="rv">{mason(pics)}</div></div></section>'''
         body += band()
         body += f'''<section><div class="wrap two"><div class="rv"><span class="eyebrow">Questions</span><h2>{e(s["kw"])} FAQ</h2></div><div class="rv">{faq_html(s["faqs"])}</div></div></section>'''
-        towns = "".join('<li><a href="/roofers/%s/">%s in %s</a></li>' % (c["slug"], e(s["kw"]), c["name"]) for c in COUNTIES)
+        towns = "".join('<li><a href="/%s/%s/">%s %s</a></li>' % (s["slug"], c["slug"], e(s["kw"]), c["name"]) for c in COUNTIES)
         others = "".join('<li><a href="/%s/">%s</a></li>' % (o["slug"], e(o["name"])) for o in SERVICES if o["slug"] != s["slug"])
         body += f'''<section class="paper2"><div class="wrap two">
 <div class="rv"><span class="eyebrow">Where</span><h2>{e(s["kw"])} near you</h2><ul class="towns">{towns}</ul></div>
@@ -571,7 +571,7 @@ def build_areas():
 <p><a class="btn btn-fire" href="#quote">Get a free quote in {cn}</a></p></div>
 <div class="rv"><h3 style="text-transform:uppercase;margin-bottom:16px">Towns we cover in Co. {cn}</h3><ul class="towns">{lis}</ul></div>
 </div></section>'''
-        body += f'<section class="paper2"><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">Services</span><h2>Roofing services in <span class="g">Co. {cn}</span></h2></div></div>{svc_cards(limit=8)}</div></section>'
+        body += f'<section class="paper2"><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">Services</span><h2>Roofing services in <span class="g">Co. {cn}</span></h2></div></div>{svc_cards(county=cs)}</div></section>'
         body += f'<section><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">Our work</span><h2>Jobs like <span class="g">yours</span></h2></div></div><div class="rv">{mason(by_cat(["newroof", "slate", "repair", "flat", "chimney", "tile"], 8, cs))}</div></div></section>'
         body += band(f"Need a roofer in Co. {cn}?")
         body += f'<section><div class="wrap two"><div class="rv"><span class="eyebrow">Questions</span><h2>Roofing in {cn}: FAQ</h2></div><div class="rv">{faq_html(faqs)}</div></div></section>'
@@ -611,7 +611,8 @@ def build_areas():
             forms = ["{s} in {t}", "{t} {sl}", "{s}, {t}"]
             links = ""
             for k, s in enumerate(SERVICES):
-                links += '<li><a href="/%s/">%s</a></li>' % (s["slug"], e(forms[(k + h(seed, 3)) % 3].format(s=s["kw"], sl=s["kw"].lower(), t=t)))
+                dest = "/roof-repairs/%s/%s/" % (cs, ts) if s["slug"] == "roof-repairs" else "/%s/%s/" % (s["slug"], cs)
+                links += '<li><a href="%s">%s</a></li>' % (dest, e(forms[(k + h(seed, 3)) % 3].format(s=s["kw"], sl=s["kw"].lower(), t=t)))
             near = [towns[(i + d) % len(towns)] for d in (-3, -2, -1, 1, 2, 3, 4, 5)]
             seen, nl = set(), ""
             for nr, _ in near:
@@ -635,7 +636,7 @@ def build_areas():
             for k2, s2 in enumerate(order):
                 kl = s2["kw"].lower()
                 line = LOCAL_LINES[(off + k2) % len(LOCAL_LINES)].format(t=t, c=cname, k=kl)
-                tsv += f'<div class="tsvc"><h3><a href="/{s2["slug"]}/">{e(s2["kw"])} in {e(t)}</a></h3><p>{e(s2["blurb"])} {e(line)}</p></div>'
+                tsv += f'<div class="tsvc"><h3><a href="{"/roof-repairs/%s/%s/" % (cs, ts) if s2["slug"] == "roof-repairs" else "/%s/%s/" % (s2["slug"], cs)}">{e(s2["kw"])} in {e(t)}</a></h3><p>{e(s2["blurb"])} {e(line)}</p></div>'
             body += f'''<section class="paper2"><div class="wrap">
 <div class="sec-head rv"><div><span class="eyebrow">Services in {e(t)}</span><h2>Roofing services <span class="g">in {e(t)}</span></h2></div><p>Everything from a single slipped slate to a full new roof, for houses, landlords and businesses in {e(where)}.</p></div>
 <div class="tsvcs rv">{tsv}</div></div></section>'''
@@ -665,6 +666,165 @@ def build_areas():
             page(url, title, desc, body, ld, prio=0.6, og=big(hp))
 
 
+# ---------------------------------------------------------------- service x area landing pages
+REPAIR_INTROS = [
+ "Roof leaking in {t}? Clayton Conroy Roofing &amp; Guttering repairs roofs across {t} and {c}. We find where the water is really getting in, give you a fixed written price and send you photos of the finished repair.",
+ "Fast, proper roof repairs in {t}. Slipped slates, cracked tiles, loose ridges, leaking valleys and chimney flashings, fixed by roofers who work in {c} every week. Free written quotes, open 7 days.",
+ "Need a roof repair in {t}? Call us, send a photo on WhatsApp, and we will come out, get up on the roof and tell you straight what it needs. Fixed prices in writing, photos of every job.",
+ "From one broken slate to a storm-damaged roof, we carry out roof repairs all over {t}. Emergency callouts 24/7, free written quotes and a tidy site when we leave.",
+]
+REPAIR_TYPES = [
+ ("Leak detection", "We trace the leak back to its source on your {t} roof, not just the stain on the ceiling."),
+ ("Slipped &amp; broken slates", "Slates refixed with copper nails or hooks and matched to the rest of the roof."),
+ ("Cracked &amp; missing tiles", "Concrete and clay tiles replaced in a matching profile and colour."),
+ ("Ridge &amp; hip repairs", "Loose ridge tiles re-bedded, or upgraded to a screwed-down dry ridge that stays put in a storm."),
+ ("Valley repairs", "Blocked or split valleys cleared, relined and re-dressed so water runs into the gutter."),
+ ("Chimney &amp; flashing leaks", "Lead flashings re-dressed or replaced, and chimney caps and pointing made good."),
+ ("Flat roof leaks", "Blisters, splits and failed joints on felt and fibreglass flat roofs repaired or overlaid."),
+ ("Storm damage", "Emergency make-safe in {t}, then a full repair with dated photos for your insurer."),
+ ("Gutter &amp; roofline leaks", "Leaking joints, sagging runs and rotten fascia boards fixed at the same visit."),
+]
+REPAIR_FAQS = [
+ ("How quickly can you repair a roof in {t}?", "For active leaks in {t} we aim to come out the same day and make the roof watertight. Planned repairs are usually booked within the week."),
+ ("How much does a roof repair in {t} cost?", "It depends on what has failed and how easy the roof is to reach, so we do not guess over the phone. We inspect the roof in {t} and give you a fixed written price, free of charge."),
+ ("Do you repair all types of roof in {t}?", "Yes. Natural and fibre-cement slate, concrete and clay tile, flat roofs, chimneys, leadwork, valleys, ridges and guttering."),
+ ("Can you match my existing slates or tiles?", "We carry common slate sizes and tile profiles and match size, profile and colour as closely as the weathering allows."),
+ ("Is it a repair or do I need a new roof?", "If the damage is in one area and the rest of the roof is sound, a repair is the right call and we will say so. We show you photos either way."),
+]
+
+
+def build_local_services():
+    for s in SERVICES:
+        kw, kl, ss = " ".join(w if w in ("and", "of") else w[:1].upper() + w[1:] for w in s["kw"].split()), s["kw"].lower(), s["slug"]
+        for c in COUNTIES:
+            cn, cs = c["name"], c["slug"]
+            place = "Dublin" if cn == "Dublin" else "Co. " + cn
+            url = "/%s/%s/" % (ss, cs)
+            trail = [("Home", "/"), (s["name"], "/%s/" % ss), (place, url)]
+            seed = ss + cs
+            tdest = (lambda t: "/roof-repairs/%s/%s/" % (cs, slug(t))) if ss == "roof-repairs" else (lambda t: "/roofers/%s/%s/" % (cs, slug(t)))
+            tl = "".join('<li><a href="%s">%s %s</a></li>' % (tdest(t), e(kw), e(town_name(t))) for t, _ in c["towns"])
+            lead = f"{e(s['blurb'])} Clayton Conroy Roofing &amp; Guttering carries out {e(kl)} right across {place}, with free written quotes and photos of every job."
+            fresh()
+            body = hero(trail, f"{e(kw)} · {place}", f'{e(kw)} <span class="g">{cn}</span>', lead, s["hero"] if h(seed, 2) else by_cat(s["cats"], 1, seed)[0],
+                        form_h=f"Free quote for {e(kl)} in {cn}", place=place, svc=s["name"])
+            body += f'''<section><div class="wrap two">
+<div class="prose rv"><span class="eyebrow">{e(kw)} in {cn}</span><h2>{e(kw)} across {place}</h2><p>{e(s["intro"][0])}</p><p>{e(s["intro"][1])}</p>
+<p class="note">{e(c["note"])}</p>
+<p><a class="btn btn-fire" href="#quote">Get a free quote in {cn}</a></p></div>
+<div class="rv"><h3 style="text-transform:uppercase;margin-bottom:16px">{e(kw)}: towns we cover in {place}</h3><ul class="towns">{tl}</ul></div>
+</div></section>'''
+            body += f'''<section class="paper2"><div class="wrap two"><div class="rv"><span class="eyebrow">Signs</span><h2>When to call us in {cn}</h2><p class="lead">If you notice any of these on a house in {place}, get it looked at before the next spell of bad weather.</p></div>
+<div class="rv"><ul class="signs">{"".join("<li>%s</li>" % e(x) for x in s["signs"])}</ul></div></div></section>'''
+            body += f'''<section class="dark"><div class="wrap">
+<div class="sec-head rv"><div><span class="eyebrow">How we do it</span><h2>{e(kw)} in {cn}, <span class="g">step by step</span></h2></div></div>
+<ol class="steps rv">{"".join("<li><h3>%s</h3><p>%s</p></li>" % (e(a), e(b)) for a, b in s["steps"])}</ol>
+</div></section>'''
+            body += f'''<section><div class="wrap">
+<div class="sec-head rv"><div><span class="eyebrow">The detail</span><h2>What you get <span class="g">in {cn}</span></h2></div></div>
+<div class="cols3 rv">{"".join('<div class="box"><h3>%s</h3><p>%s</p></div>' % (e(a), e(b)) for a, b in s["body"])}</div>
+</div></section>'''
+            body += f'''<section class="paper2"><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">Recent work</span><h2>{e(kw)} <span class="g">we have done</span></h2></div></div>
+<div class="rv">{mason(fill([], 8, cats=tuple(s["cats"]) + ("newroof", "repair", "slate"), seed=seed))}</div></div></section>'''
+            faqs = [(q, a) for q, a in s["faqs"]] + [("Do you cover all of %s?" % place, "Yes. We work across %s, including %s and the surrounding areas. If you are unsure, call us and ask." % (place, ", ".join(town_name(t) for t, _ in c["towns"][:4])))]
+            body += band(f"Need {e(kl)} in {cn}?")
+            body += f'<section><div class="wrap two"><div class="rv"><span class="eyebrow">Questions</span><h2>{e(kw)} {cn}: FAQ</h2></div><div class="rv">{faq_html(faqs)}</div></div></section>'
+            osv = "".join('<li><a href="/%s/%s/">%s %s</a></li>' % (o["slug"], cs, e(o["kw"]), cn) for o in SERVICES if o is not s)
+            oco = "".join('<li><a href="/%s/%s/">%s %s</a></li>' % (ss, o["slug"], e(kw), o["name"]) for o in COUNTIES if o is not c)
+            body += f'''<section class="paper2"><div class="wrap two">
+<div class="rv"><span class="eyebrow">Also in {cn}</span><h2>Other services</h2><ul class="towns">{osv}<li><a href="/roofers/{cs}/">Roofers {cn}</a></li></ul></div>
+<div class="rv"><span class="eyebrow">Other counties</span><h2>{e(kw)} elsewhere</h2><ul class="towns">{oco}</ul></div>
+</div></section>'''
+            body += quote_section(f"Free quote for {e(kl)} in {cn}", place=place, svc=s["name"])
+            title = f"{kw} {cn} | Free Quotes, Open 7 Days"
+            if len(title) > 62:
+                title = f"{kw} {cn} | Free Written Quotes"
+            if len(title) > 62:
+                title = f"{kw} {cn} | Clayton Conroy"
+            desc = f"{kw} in {place} by Clayton Conroy Roofing & Guttering. {s['blurb']} Free written quotes, open 7 days."
+            if len(desc) > 165:
+                desc = f"{kw} across {place}: {', '.join(town_name(t) for t, _ in c['towns'][:3])} and more. Fixed written quotes, photos of every job, open 7 days."
+            ld = [crumbs_ld(trail), faq_ld(faqs),
+                  {"@type": "Service", "name": f"{kw} {cn}", "serviceType": kw, "url": BASE + url, "provider": {"@id": BASE + "/#business"},
+                   "areaServed": {"@type": "AdministrativeArea", "name": "County " + cn + ", Ireland"}}]
+            page(url, title, desc, body, ld, prio=0.7, og=big(s["hero"]))
+
+    # roof repairs in every town
+    s = SERVICES[0]
+    for c in COUNTIES:
+        cn, cs = c["name"], c["slug"]
+        towns = c["towns"]
+        for i, (raw, tags) in enumerate(towns):
+            t = town_name(raw)
+            ts = slug(raw)
+            is_pc = raw in POSTCODES
+            where = t if (is_pc or t.startswith("Dublin")) else "%s, Co. %s" % (t, cn)
+            cname = "Dublin" if cn == "Dublin" else "Co. " + cn
+            url = "/roof-repairs/%s/%s/" % (cs, ts)
+            trail = [("Home", "/"), ("Roof Repairs", "/roof-repairs/"), (cname, "/roof-repairs/%s/" % cs), (t, url)]
+            seed = "rr" + cs + ts
+            fresh()
+            cats = ["repair", "ridge", "lead"]
+            for tg in tags:
+                cats += TAG_CATS[tg]
+            hp = by_cat(["repair", "ridge"], 1, seed)[0]
+            body = hero(trail, "Roof repairs · " + e(where), f'Roof repairs <span class="g">{e(t)}</span>', REPAIR_INTROS[h(seed, 4)].format(t=e(t), c=cname), hp,
+                        chips=["Same-day leak callouts", "Free written quotes", "Open 7 days", "Photos of every repair"],
+                        form_h="Free roof repair quote in " + e(t), place=where, svc=s["name"])
+            paras = []
+            if is_pc:
+                paras.append(f"{t} takes in {POSTCODES[raw]}, and we repair roofs right across the district.")
+            for tg in tags[:3]:
+                v = TAG_TEXT[tg]
+                paras.append(v[(h(seed + tg, len(v)) + 1) % len(v)].format(t=t))
+            types = sorted(REPAIR_TYPES, key=lambda x: h(seed + x[0]))
+            cards = "".join(f'<div class="tsvc"><h3>{a} in {e(t)}</h3><p>{b.format(t=e(t))}</p></div>' for a, b in types)
+            body += f'''<section><div class="wrap two">
+<div class="prose rv"><span class="eyebrow">Roof repairs in {e(t)}</span><h2>Why roofs in {e(t)} start to leak</h2>{"".join("<p>%s</p>" % e(x) for x in paras)}
+<p>{e(s["intro"][0])}</p><p class="note">{e(c["note"])}</p></div>
+<div class="rv"><h3 style="text-transform:uppercase;margin-bottom:16px">Signs you need a roof repair</h3><ul class="signs">{"".join("<li>%s</li>" % e(x) for x in s["signs"])}</ul>
+<p style="margin-top:22px"><a class="btn btn-fire" href="#quote">Book a free inspection in {e(t)}</a></p></div>
+</div></section>'''
+            body += f'''<section class="paper2"><div class="wrap">
+<div class="sec-head rv"><div><span class="eyebrow">What we fix</span><h2>Roof repairs we carry out <span class="g">in {e(t)}</span></h2></div><p>Every repair in {e(where)} comes with a fixed written price and photos of the finished work.</p></div>
+<div class="tsvcs rv">{cards}</div></div></section>'''
+            body += f'''<section class="dark"><div class="wrap">
+<div class="sec-head rv"><div><span class="eyebrow">How it works</span><h2>Your roof repair in {e(t)}, <span class="g">start to finish</span></h2></div></div>
+<ol class="steps rv">{"".join("<li><h3>%s</h3><p>%s</p></li>" % (e(a), e(b)) for a, b in s["steps"])}</ol>
+</div></section>'''
+            body += f'<section><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">Our work</span><h2>Recent roof repairs</h2></div></div><div class="strip4 rv">{"".join(img(p, "(max-width:680px) 50vw, 25vw") for p in by_cat(cats + ["tile", "slate"], 4, seed + "g"))}</div></div></section>'
+            fq = sorted(REPAIR_FAQS, key=lambda x: h(seed + x[0]))[:4]
+            faqs = [(q.format(t=t), a.format(t=t)) for q, a in fq]
+            body += f'<section class="paper2"><div class="wrap two"><div class="rv"><span class="eyebrow">Questions</span><h2>Roof repairs {e(t)}: FAQ</h2></div><div class="rv">{faq_html(faqs)}</div></div></section>'
+            near = [towns[(i + d) % len(towns)] for d in (-3, -2, -1, 1, 2, 3, 4, 5)]
+            seen, nl = {raw}, ""
+            for nr, _ in near:
+                if nr in seen:
+                    continue
+                seen.add(nr)
+                nl += '<li><a href="/roof-repairs/%s/%s/">Roof repairs %s</a></li>' % (cs, slug(nr), e(town_name(nr)))
+            more = "".join('<li><a href="/%s/%s/">%s %s</a></li>' % (o["slug"], cs, e(o["kw"]), cn) for o in SERVICES[1:])
+            body += f'''<section><div class="wrap two">
+<div class="rv"><span class="eyebrow">Nearby</span><h2>Roof repairs near {e(t)}</h2><ul class="towns">{nl}<li><a href="/roof-repairs/{cs}/">Roof repairs {cn}</a></li></ul></div>
+<div class="rv"><span class="eyebrow">More in {e(t)}</span><h2>Other roofing work</h2><ul class="towns"><li><a href="/roofers/{cs}/{ts}/">Roofers {e(t)}</a></li>{more}</ul></div>
+</div></section>'''
+            body += quote_section(f"Free roof repair quote in {e(t)}", place=where, svc=s["name"])
+            title = f"Roof Repairs {t} | Leaks, Slates & Tiles Fixed"
+            if sum(town_name(x) == t for o in COUNTIES for x, _ in o["towns"]) > 1:
+                title = f"Roof Repairs {t}, Co. {cn} | Free Quotes"
+            if len(title) > 62:
+                title = f"Roof Repairs {t} | Free Quotes"
+            if len(title) > 62:
+                title = f"Roof Repairs {t}"
+            desc = f"Roof repairs in {where}. Leaks, slipped slates, broken tiles, ridges, valleys and chimney flashings fixed. Same-day leak callouts, free written quotes."
+            if len(desc) > 165:
+                desc = f"Roof repairs in {where}. Leaks, slates, tiles, ridges and flashings fixed. Same-day leak callouts, free written quotes."
+            ld = [crumbs_ld(trail), faq_ld(faqs),
+                  {"@type": "Service", "name": "Roof Repairs " + t, "serviceType": "Roof repair", "url": BASE + url, "provider": {"@id": BASE + "/#business"},
+                   "areaServed": {"@type": "Place", "name": where + ", Ireland"}}]
+            page(url, title, desc, body, ld, prio=0.6, og=big(hp))
+
+
 CAT_LABEL = [("all", "All"), ("newroof", "New roofs"), ("slate", "Slate"), ("tile", "Tile"), ("repair", "Repairs"), ("flat", "Flat roofs"),
              ("chimney", "Chimneys"), ("lead", "Leadwork"), ("fascia", "Fascia & gutters"), ("window", "Roof windows"), ("progress", "In progress"), ("team", "On site")]
 
@@ -688,8 +848,8 @@ def build_static():
     # about
     trail = [("Home", "/"), ("About", "/about/")]
     body = hero(trail, "About us", 'Roofers who think the <span class="g">details matter</span>',
-                "Clayton Conroy Roofing &amp; Guttering works on roofs across Dublin and Leinster, and in Manchester and Cheshire in the UK. Same name on the van in both places, same standard on the roof.", 0,
-                chips=["Dublin based", "Ireland &amp; UK", "Domestic &amp; commercial", "Open 7 days"])
+                "Clayton Conroy Roofing &amp; Guttering works on roofs across Dublin and Leinster. Same name on the van on every job, same standard on every roof.", 0,
+                chips=["Dublin based", "Dublin &amp; Leinster", "Domestic &amp; commercial", "Open 7 days"])
     body += f'''<section><div class="wrap two center">
 <div class="prose rv"><span class="eyebrow">Who we are</span><h2>Raising the standard is the <span class="g">whole idea</span></h2>
 <p>Roofing has a trust problem. Most people cannot see their own roof, so they cannot check what they are told is wrong with it or what was done to fix it. That makes it easy for poor work to hide.</p>
@@ -779,7 +939,7 @@ def main():
     write("/assets/site.js", js)
     shutil.copy(os.path.join(SRC, "fonts", "archivo-var.woff2"), os.path.join(OUT, "assets", "archivo-var.woff2"))
     build_images()
-    build_home(); build_services(); build_areas(); build_static(); build_meta()
+    build_home(); build_services(); build_areas(); build_local_services(); build_static(); build_meta()
     print("built %d pages, %d photos" % (len(PAGES), len(IMG)))
 
 
