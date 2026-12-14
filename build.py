@@ -169,7 +169,7 @@ def quote_form(fid, heading="Get your free quote", sub=None, place="", svc=""):
 <p class="err" role="alert">Please add your name and phone number.</p>
 <button type="submit" class="btn btn-fire btn-submit">{ICON["send"]}<span>Send my free quote request</span></button>
 <button type="button" class="wa-alt" data-send="wa">{ICON["wafill"]} or send it on WhatsApp instead</button>
-<p class="ok" role="status">Thanks! Your request is ready to send. If nothing opened, call or text us on {BIZ["phone_display"]}.</p>
+<p class="ok" role="status">{"Thanks! Your request has been sent. We will be in touch shortly. For anything urgent, call us on " if key else "Thanks! Your request is ready to send. If nothing opened, call or text us on "}{BIZ["phone_display"]}.</p>
 <p class="note">{ICON["shield"]} Free written quotes · <a class="gr" href="{BIZ["google_ie"]}" target="_blank" rel="noopener"><span class="gg">{ICON["google"]}</span><span class="stars">★★★★★</span> Google reviews</a> · or call <a href="{TEL}">{BIZ["phone_display"]}</a></p>
 </div>
 </form>'''
@@ -890,7 +890,7 @@ def build_static():
 <h3>What we collect</h3><p>When you contact us by phone, WhatsApp, email or the quote form, we receive the details you choose to give us, such as your name, phone number, address or Eircode and a description of the work.</p>
 <h3>Why we use it</h3><p>Only to reply to your enquiry, prepare a quote and carry out and guarantee any work you ask us to do. We do not sell your details or use them for marketing lists.</p>
 <h3>How long we keep it</h3><p>Enquiries that do not become jobs are deleted within twelve months. Records of completed work are kept for as long as needed for tax, insurance and guarantee purposes.</p>
-<h3>Who sees it</h3><p>Our own team, and service providers who help us run the business such as our email and phone providers. The quote form on this site opens your own WhatsApp or email app, so the message is sent from your account directly to us.</p>
+<h3>Who sees it</h3><p>Our own team, and service providers who help us run the business such as our email and phone providers. The quote form on this site is delivered to our email through Web3Forms, a form-handling service. If you choose to send it on WhatsApp instead, it is sent from your own WhatsApp account directly to us.</p>
 <h3>Cookies</h3><p>This website does not set advertising or tracking cookies.</p>
 <h3>Your rights</h3><p>Under GDPR you can ask to see, correct or delete the information we hold about you. Email <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a>. You also have the right to complain to the Data Protection Commission at dataprotection.ie.</p>
 <p>Last updated {datetime.date.today().strftime("%B %Y")}.</p>

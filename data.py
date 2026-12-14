@@ -22,7 +22,7 @@ BIZ = {
     # TODO(client): set to the real domain before launch (used in canonicals + sitemap)
     "site_url": "https://claytonconroyroofing.ie",
     # Web3Forms access key. Leave empty and the form sends by WhatsApp / email instead.
-    "web3forms_key": "",
+    "web3forms_key": "94c68dde-b1dc-4781-897d-d28ab3503288",
 }
 
 # ------------------------------------------------------------------ photos
