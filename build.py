@@ -181,7 +181,7 @@ def quote_section(heading="Tell us what the roof is doing", sub=None, place="", 
 <div class="rv"><span class="eyebrow">Free written quote</span><h2>{heading}</h2><p class="lead">{sub}</p>
 <ul class="contact-lines">
 <li><a href="{TEL}"><i>{ICON["phone"]}</i><span><small>Call or text</small>{BIZ["phone_display"]}</span></a></li>
-<li><a href="{WA}" rel="noopener" target="_blank"><i>{ICON["wa"]}</i><span><small>WhatsApp only, send photos</small>{BIZ["whatsapp_display"]}</span></a></li>
+<li><a href="{WA}" rel="noopener" target="_blank"><i>{ICON["wa"]}</i><span><small>WhatsApp, send photos</small>Message us on WhatsApp</span></a></li>
 <li><a href="mailto:{BIZ["email"]}"><i>{ICON["mail"]}</i><span><small>Email</small>{BIZ["email"]}</span></a></li>
 <li><a href="/roofers/"><i>{ICON["clock"]}</i><span><small>{e(BIZ["hours"])}</small>Dublin &amp; 10 surrounding counties</span></a></li>
 </ul></div>
@@ -197,7 +197,7 @@ def footer():
 <p><a href="{BIZ["facebook"]}" rel="noopener" target="_blank">Facebook</a> · <a href="{BIZ["google_ie"]}" rel="noopener" target="_blank">Google reviews</a></p></div>
 <div><h4>Services</h4><ul>{sv}</ul></div>
 <div><h4>Areas</h4><ul>{ar}<li><a href="/roofers/">All towns we cover</a></li></ul></div>
-<div><h4>Contact</h4><ul><li><a href="{TEL}">Call {BIZ["phone_display"]}</a></li><li><a href="{WA}" rel="noopener" target="_blank">WhatsApp {BIZ["whatsapp_display"]}</a></li><li><a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a></li><li>Dublin, Ireland</li><li>{e(BIZ["hours"])}</li><li><a href="/our-work/">Our work</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="{TEL}">Call {BIZ["phone_display"]}</a></li><li><a href="{WA}" rel="noopener" target="_blank">Message us on WhatsApp</a></li><li><a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a></li><li>Dublin, Ireland</li><li>{e(BIZ["hours"])}</li><li><a href="/our-work/">Our work</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <div class="ftr-word" aria-hidden="true">Clayton Conroy</div>
 <div class="ftr-base"><span>© <span data-year>{datetime.date.today().year}</span> {e(BIZ["legal"])}. All rights reserved.</span><a class="made" href="https://almlabmarketing.com/" rel="noopener" target="_blank">Website by ALM Lab</a></div>
