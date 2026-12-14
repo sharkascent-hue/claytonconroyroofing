@@ -125,7 +125,7 @@ def header(cur=""):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="strip"><div class="wrap"><span><b>★★★★★</b> 5-star rated on Google</span><span class="hide-s">{e(BIZ["hours"])}</span><span class="hide-s">Dublin &amp; 18 counties</span></div></div>
 <header class="hdr"><div class="wrap">
-{logo()}
+{logo()}<a class="verif" href="{BIZ["google_ie"]}" target="_blank" rel="noopener" aria-label="Google Verified business, see our Google profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a73e8" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3-2.6 1.9-1 3-3.2-.1L12 21l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3-1-3.1L5.2 6.3l1-3 3.2.1z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 11.8l2.7 2.7L16 9.2"/></svg><span>Google Verified</span></a>
 <nav class="nav" aria-label="Main">
 <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Services</button><div class="dd-menu">{dd}</div></div>
 {a("/roofers/", "Areas")}{a("/our-work/", "Our work")}{a("/about/", "About")}{a("/contact/", "Contact")}
@@ -157,7 +157,7 @@ def quote_form(fid, heading="Get your free quote", sub=None, place="", svc=""):
     key = BIZ["web3forms_key"]
     f = fid
     return f'''<form class="form qf" id="{fid}" data-wa="{BIZ["whatsapp"]}" data-email="{BIZ["email"]}" data-key="{key}" novalidate>
-<div class="qf-head"><span class="qf-badge">Free quote · Open 7 days</span><h2>{heading}</h2><p>{sub}</p></div>
+<div class="qf-head"><span class="qf-badge">Free quote · 24/7 callouts</span><h2>{heading}</h2><p>{sub}</p></div>
 <div class="qf-body">
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="row"><div><label for="{f}-name">Name</label><input id="{f}-name" name="name" autocomplete="name" placeholder="Your name" required></div>
@@ -312,7 +312,7 @@ def hero_slide(pid):
 
 
 def hero(trail, eyebrow, h1, lead, photo, chips=None, extra="", form_h="Get your free quote", place="", svc="", sub=None, nslides=3):
-    chips = chips or ["Free written quotes", "Open 7 days", "24/7 emergency callouts", "Photos of every job"]
+    chips = chips or ["Google Verified", "Free written quotes", "24/7 emergency callouts", "Photos of every job"]
     fresh()
     m0 = IMG[photo]
     first = img(photo, "100vw", eager=True).replace("<img ", '<img class="on" ', 1).replace(
@@ -328,7 +328,7 @@ def hero(trail, eyebrow, h1, lead, photo, chips=None, extra="", form_h="Get your
 <div class="cta-row"><a class="btn btn-fire" href="{TEL}">{ICON["phone"]}Call {BIZ["phone_display"]}</a><a class="btn btn-wa" href="{WA}" rel="noopener" target="_blank">{ICON["wa"]}WhatsApp us</a></div>
 <ul class="chips">{"".join("<li>%s</li>" % c for c in chips)}</ul></div>
 <div class="hero-form" id="quote">{quote_form("quote-form", form_h, sub, place, svc)}</div>
-</div></section>'''
+</div></section><section class="trust"><div class="wrap"><div><b>Google Verified</b><span>Checked and verified by Google</span></div><div><b>5-star rated</b><span>On Google reviews</span></div><div><b>Free written quotes</b><span>Fixed price before any work</span></div><div><b>24/7 callouts</b><span>Storm damage and active leaks</span></div><div><b>Photos of every job</b><span>Before and after, sent to you</span></div></div></section>'''
 
 
 # ---------------------------------------------------------------- roof diagram
@@ -459,7 +459,7 @@ def build_home():
     words = ["Roof repairs", "New roofs", "Natural slate", "Flat roofs", "Chimneys", "Leadwork", "Guttering", "Fascia &amp; soffit", "Roof windows", "Storm damage"]
     mq = "".join("<span>%s</span>" % w for w in words)
     body = hero(None, "Roofers · Dublin &amp; 18 Counties", 'Dublin roofers <span class="g">raising the standard</span>',
-                "Roof repairs, new roofs, slate, flat roofs, chimneys, guttering and fascia. Clayton Conroy Roofing &amp; Guttering finds the real cause, gives you a fixed price in writing and sends you photos of the finished job.",
+                "Roof repairs, new roofs, slate and tile, flat roofs, chimneys and leadwork. Clayton Conroy Roofing &amp; Guttering finds the real cause, gives you a fixed price in writing and sends you photos of the finished job.",
                 50)
     body += f'<div class="marq" aria-hidden="true"><div>{mq}{mq}</div></div>'
     body += diagram_section()
@@ -497,7 +497,7 @@ def build_home():
     body += f'''<section class="paper2"><div class="wrap two"><div class="rv"><span class="eyebrow">Questions</span><h2>Straight answers</h2><p class="lead">If yours is not here, ring us. You will get a person who works on roofs.</p></div><div class="rv">{faq_html(HOME_FAQS)}</div></div></section>'''
     body += quote_section()
     page("/", "Roofers Dublin | Roof Repairs, New Roofs & Guttering | Clayton Conroy",
-         "Clayton Conroy Roofing & Guttering. Dublin roofers for roof repairs, new roofs, slate, flat roofs, chimneys, guttering and fascia across Dublin and 17 more counties. Free written quotes, open 7 days.",
+         "Clayton Conroy Roofing & Guttering. Dublin roofers for roof repairs, new roofs, slate, flat roofs, chimneys, guttering and fascia across Dublin and 17 more counties. Free written quotes, 24/7 callouts.",
          body, [faq_ld(HOME_FAQS)], cur="/", prio=1.0)
 
 
@@ -657,7 +657,7 @@ def build_areas():
                 nl += '<li><a href="%s%s/">Roofers %s</a></li>' % (curl, slug(nr), e(town_name(nr)))
             nl += '<li><a href="%s">All of Co. %s</a></li>' % (curl, cn)
             body = hero(trail, "Roofers · " + e(where), f'Roofers in <span class="g">{e(t)}</span>', intro, hp,
-                        chips=["Free written quotes", "Open 7 days", "24/7 callouts in " + e(t), "Fixed prices"],
+                        chips=["Google Verified", "Free written quotes", "24/7 callouts in " + e(t), "Fixed prices"],
                         form_h="Free roofing quote in " + e(t), place=where)
             body += f'''<section><div class="wrap two">
 <div class="prose rv"><span class="eyebrow">Roofing in {e(t)}</span><h2>What we see on {e(t)} roofs</h2>{"".join("<p>%s</p>" % e(x) for x in paras)}
@@ -691,9 +691,9 @@ def build_areas():
                 title = f"Roofers {t}, Co. {cn} | Roof Repairs"
             if len(title) <= 46:
                 title += " | Clayton Conroy"
-            desc = f"Roofers in {where}: roof repairs, new roofs, flat roofs, chimneys, guttering and fascia. Fixed written quotes and photos of every job. Open 7 days, 24/7 callouts."
+            desc = f"Roofers in {where}: roof repairs, new roofs, flat roofs, chimneys, guttering and fascia. Fixed written quotes and photos of every job. Open 24/7."
             if len(desc) > 160:
-                desc = desc.replace(" Open 7 days, 24/7 callouts.", " Open 7 days.")
+                desc = desc.replace(" Open 24/7.", "")
             ld = [crumbs_ld(trail), faq_ld(faqs),
                   {"@type": "Service", "name": "Roofers in " + t, "serviceType": "Roofing", "url": BASE + url, "provider": {"@id": BASE + "/#business"},
                    "areaServed": {"@type": "Place", "name": where + ", Ireland"},
@@ -705,7 +705,7 @@ def build_areas():
 # ---------------------------------------------------------------- service x area landing pages
 REPAIR_INTROS = [
  "Roof leaking in {t}? Clayton Conroy Roofing &amp; Guttering repairs roofs across {t} and {c}. We find where the water is really getting in, give you a fixed written price and send you photos of the finished repair.",
- "Fast, proper roof repairs in {t}. Slipped slates, cracked tiles, loose ridges, leaking valleys and chimney flashings, fixed by roofers who work in {c} every week. Free written quotes, open 7 days.",
+ "Fast, proper roof repairs in {t}. Slipped slates, cracked tiles, loose ridges, leaking valleys and chimney flashings, fixed by roofers who work in {c} every week. Free written quotes, 24/7 callouts.",
  "Need a roof repair in {t}? Call us, send a photo on WhatsApp, and we will come out, get up on the roof and tell you straight what it needs. Fixed prices in writing, photos of every job.",
  "From one broken slate to a storm-damaged roof, we carry out roof repairs all over {t}. Emergency callouts 24/7, free written quotes and a tidy site when we leave.",
 ]
@@ -777,9 +777,9 @@ def build_local_services():
                 title = f"{kw} {cn} | Free Written Quotes"
             if len(title) > 62:
                 title = f"{kw} {cn} | Clayton Conroy"
-            desc = f"{kw} in {place} by Clayton Conroy Roofing & Guttering. {s['blurb']} Free written quotes, open 7 days."
+            desc = f"{kw} in {place} by Clayton Conroy Roofing & Guttering. {s['blurb']} Free written quotes, 24/7 callouts."
             if len(desc) > 165:
-                desc = f"{kw} across {place}: {', '.join(town_name(t) for t, _ in c['towns'][:3])} and more. Fixed written quotes, photos of every job, open 7 days."
+                desc = f"{kw} across {place}: {', '.join(town_name(t) for t, _ in c['towns'][:3])} and more. Fixed written quotes, photos of every job, 24/7 callouts."
             ld = [crumbs_ld(trail), faq_ld(faqs),
                   {"@type": "Service", "name": f"{kw} {cn}", "serviceType": kw, "url": BASE + url, "provider": {"@id": BASE + "/#business"},
                    "areaServed": {"@type": "AdministrativeArea", "name": "County " + cn + ", Ireland"}}]
@@ -805,7 +805,7 @@ def build_local_services():
                 cats += TAG_CATS[tg]
             hp = by_cat(["repair", "ridge"], 1, seed)[0]
             body = hero(trail, "Roof repairs · " + e(where), f'Roof repairs <span class="g">{e(t)}</span>', REPAIR_INTROS[h(seed, 4)].format(t=e(t), c=cname), hp,
-                        chips=["Same-day leak callouts", "Free written quotes", "Open 7 days", "Photos of every repair"],
+                        chips=["Google Verified", "Same-day leak callouts", "Free written quotes", "24/7 callouts"],
                         form_h="Free roof repair quote in " + e(t), place=where, svc=s["name"])
             paras = []
             if is_pc:
@@ -885,7 +885,7 @@ def build_static():
     trail = [("Home", "/"), ("About", "/about/")]
     body = hero(trail, "About us", 'Roofers who think the <span class="g">details matter</span>',
                 "Clayton Conroy Roofing &amp; Guttering works on roofs across Dublin and 17 more counties, from Wexford to Mayo. Same name on the van on every job, same standard on every roof.", 0,
-                chips=["Dublin based", "18 counties covered", "Domestic &amp; commercial", "Open 7 days"])
+                chips=["Dublin based", "Google Verified", "18 counties covered", "24/7 callouts"])
     body += f'''<section><div class="wrap two center">
 <div class="prose rv"><span class="eyebrow">Who we are</span><h2>Raising the standard is the <span class="g">whole idea</span></h2>
 <p>Roofing has a trust problem. Most people cannot see their own roof, so they cannot check what they are told is wrong with it or what was done to fix it. That makes it easy for poor work to hide.</p>
@@ -907,11 +907,11 @@ def build_static():
     trail = [("Home", "/"), ("Contact", "/contact/")]
     body = hero(trail, "Contact", 'Talk to a <span class="g">roofer</span>, not a call centre',
                 "Ring, WhatsApp or send the form. For leaks and storm damage, call. It is the quickest way to get someone moving.", 21,
-                chips=["Call or text", "WhatsApp photos", "Free quotes", "Open 7 days"])
+                chips=["Call or text", "WhatsApp photos", "Free quotes", "24/7 callouts"])
     body += quote_section("Get in touch")
     body += f'<section><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">Areas</span><h2>Where we <span class="g">work</span></h2></div><p>Based in Dublin, covering 18 counties.</p></div>{county_cards()}</div></section>'
     page("/contact/", "Contact Clayton Conroy Roofing & Guttering | Free Roofing Quotes Dublin",
-         "Contact Clayton Conroy Roofing & Guttering for a free written roofing quote in Dublin and 17 more counties. Call, WhatsApp or send the form. Open 7 days with 24/7 callouts.",
+         "Contact Clayton Conroy Roofing & Guttering for a free written roofing quote in Dublin and 17 more counties. Call, WhatsApp or send the form. 24/7 callouts.",
          body, [crumbs_ld(trail), {"@type": "ContactPage", "url": BASE + "/contact/"}], cur="/contact/", prio=0.7)
 
     # privacy
