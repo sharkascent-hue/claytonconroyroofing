@@ -474,9 +474,15 @@ h1,h2,h3,.btn{overflow-wrap:anywhere;hyphens:auto}
 .verif{display:inline-flex;align-items:center;gap:6px;margin-left:-8px;padding:5px 11px 5px 7px;border:1px solid var(--line-d);border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.02em;color:#fff;text-decoration:none;white-space:nowrap;flex:none;margin-right:auto}
 .verif svg{width:17px;height:17px;flex:none}
 .verif:hover{border-color:#1a73e8}
-@media(max-width:1180px){.verif{padding:4px;border:0;margin-left:-14px}.verif span{display:none}}
+.verif i{font-style:normal}
+@media(max-width:1180px){.verif{padding:0;border:0;margin-left:-10px;gap:5px}.verif span{font-size:.6rem;line-height:1.08;letter-spacing:.03em;text-transform:uppercase}.verif i{display:block}}
+.logo{flex:none}.logo b{white-space:nowrap}
+@media(max-width:440px){.hdr .wrap{gap:10px}.hdr .btn-line{display:none}.verif{margin-left:-2px}.burger{flex:none}}
+@media(max-width:380px){.logo b{font-size:.88rem}.logo svg{width:68px;height:16px}.logo small{font-size:.43rem;letter-spacing:.18em}}
+@media(max-width:340px){.hdr .wrap{gap:8px}.logo b{font-size:.74rem}.logo svg{width:58px;height:14px}.logo small{font-size:.38rem;letter-spacing:.14em}.verif span{font-size:.52rem}.verif svg{width:14px;height:14px}.burger{width:42px;height:42px}}
 section.trust{padding:0;background:var(--slate);color:#fff;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
-.trust .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding-block:22px}
+.trust .wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;padding-block:22px}
 .trust b{display:block;font-size:1rem;font-weight:800;color:var(--amber)}
 .trust span{display:block;font-size:.82rem;color:var(--mute-d);line-height:1.35}
-@media(max-width:900px){.trust .wrap{grid-template-columns:repeat(2,1fr);gap:14px}.trust .wrap>div:last-child{grid-column:1/-1}}
+@media(max-width:1100px){.trust .wrap{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.trust .wrap{grid-template-columns:repeat(2,1fr);gap:14px}}

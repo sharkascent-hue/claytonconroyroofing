@@ -125,7 +125,7 @@ def header(cur=""):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="strip"><div class="wrap"><span><b>★★★★★</b> 5-star rated on Google</span><span class="hide-s">{e(BIZ["hours"])}</span><span class="hide-s">Dublin &amp; 18 counties</span></div></div>
 <header class="hdr"><div class="wrap">
-{logo()}<a class="verif" href="{BIZ["google_ie"]}" target="_blank" rel="noopener" aria-label="Google Verified business, see our Google profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a73e8" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3-2.6 1.9-1 3-3.2-.1L12 21l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3-1-3.1L5.2 6.3l1-3 3.2.1z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 11.8l2.7 2.7L16 9.2"/></svg><span>Google Verified</span></a>
+{logo()}<a class="verif" href="{BIZ["google_ie"]}" target="_blank" rel="noopener" aria-label="Google Verified business, see our Google profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a73e8" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3-2.6 1.9-1 3-3.2-.1L12 21l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3-1-3.1L5.2 6.3l1-3 3.2.1z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 11.8l2.7 2.7L16 9.2"/></svg><span><i>Google</i> <i>Verified</i></span></a>
 <nav class="nav" aria-label="Main">
 <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Services</button><div class="dd-menu">{dd}</div></div>
 {a("/roofers/", "Areas")}{a("/our-work/", "Our work")}{a("/about/", "About")}{a("/contact/", "Contact")}
@@ -312,7 +312,7 @@ def hero_slide(pid):
 
 
 def hero(trail, eyebrow, h1, lead, photo, chips=None, extra="", form_h="Get your free quote", place="", svc="", sub=None, nslides=3):
-    chips = chips or ["Google Verified", "Free written quotes", "24/7 emergency callouts", "Photos of every job"]
+    chips = chips or ["Google Verified", "Fully insured", "10-year guarantee", "Free written quotes", "24/7 emergency callouts"]
     fresh()
     m0 = IMG[photo]
     first = img(photo, "100vw", eager=True).replace("<img ", '<img class="on" ', 1).replace(
@@ -328,7 +328,7 @@ def hero(trail, eyebrow, h1, lead, photo, chips=None, extra="", form_h="Get your
 <div class="cta-row"><a class="btn btn-fire" href="{TEL}">{ICON["phone"]}Call {BIZ["phone_display"]}</a><a class="btn btn-wa" href="{WA}" rel="noopener" target="_blank">{ICON["wa"]}WhatsApp us</a></div>
 <ul class="chips">{"".join("<li>%s</li>" % c for c in chips)}</ul></div>
 <div class="hero-form" id="quote">{quote_form("quote-form", form_h, sub, place, svc)}</div>
-</div></section><section class="trust"><div class="wrap"><div><b>Google Verified</b><span>Checked and verified by Google</span></div><div><b>5-star rated</b><span>On Google reviews</span></div><div><b>Free written quotes</b><span>Fixed price before any work</span></div><div><b>24/7 callouts</b><span>Storm damage and active leaks</span></div><div><b>Photos of every job</b><span>Before and after, sent to you</span></div></div></section>'''
+</div></section><section class="trust"><div class="wrap"><div><b>Google Verified</b><span>Checked and verified by Google</span></div><div><b>5-star rated</b><span>On Google reviews</span></div><div><b>Fully insured</b><span>Every job, every roof</span></div><div><b>10-year guarantee</b><span>On our roofing work</span></div><div><b>Free written quotes</b><span>Fixed price before any work</span></div><div><b>24/7 callouts</b><span>Storm damage and active leaks</span></div></div></section>'''
 
 
 # ---------------------------------------------------------------- roof diagram
@@ -657,7 +657,7 @@ def build_areas():
                 nl += '<li><a href="%s%s/">Roofers %s</a></li>' % (curl, slug(nr), e(town_name(nr)))
             nl += '<li><a href="%s">All of Co. %s</a></li>' % (curl, cn)
             body = hero(trail, "Roofers · " + e(where), f'Roofers in <span class="g">{e(t)}</span>', intro, hp,
-                        chips=["Google Verified", "Free written quotes", "24/7 callouts in " + e(t), "Fixed prices"],
+                        chips=["Google Verified", "Fully insured", "10-year guarantee", "Free written quotes", "24/7 callouts in " + e(t)],
                         form_h="Free roofing quote in " + e(t), place=where)
             body += f'''<section><div class="wrap two">
 <div class="prose rv"><span class="eyebrow">Roofing in {e(t)}</span><h2>What we see on {e(t)} roofs</h2>{"".join("<p>%s</p>" % e(x) for x in paras)}
@@ -805,7 +805,7 @@ def build_local_services():
                 cats += TAG_CATS[tg]
             hp = by_cat(["repair", "ridge"], 1, seed)[0]
             body = hero(trail, "Roof repairs · " + e(where), f'Roof repairs <span class="g">{e(t)}</span>', REPAIR_INTROS[h(seed, 4)].format(t=e(t), c=cname), hp,
-                        chips=["Google Verified", "Same-day leak callouts", "Free written quotes", "24/7 callouts"],
+                        chips=["Google Verified", "Fully insured", "10-year guarantee", "Same-day leak callouts", "Free written quotes"],
                         form_h="Free roof repair quote in " + e(t), place=where, svc=s["name"])
             paras = []
             if is_pc:
@@ -885,11 +885,12 @@ def build_static():
     trail = [("Home", "/"), ("About", "/about/")]
     body = hero(trail, "About us", 'Roofers who think the <span class="g">details matter</span>',
                 "Clayton Conroy Roofing &amp; Guttering works on roofs across Dublin and 17 more counties, from Wexford to Mayo. Same name on the van on every job, same standard on every roof.", 0,
-                chips=["Dublin based", "Google Verified", "18 counties covered", "24/7 callouts"])
+                chips=["Google Verified", "Fully insured", "10-year guarantee", "18 counties covered", "24/7 callouts"])
     body += f'''<section><div class="wrap two center">
 <div class="prose rv"><span class="eyebrow">Who we are</span><h2>Raising the standard is the <span class="g">whole idea</span></h2>
 <p>Roofing has a trust problem. Most people cannot see their own roof, so they cannot check what they are told is wrong with it or what was done to fix it. That makes it easy for poor work to hide.</p>
 <p>Our answer is simple. We show you. You get photos of the problem before we quote and photos of the finished job when we are done. The price is fixed and written down. And the work is done the way the slate, tile and lead manufacturers say it should be, not the quick way.</p>
+<p>We are Google Verified and fully insured, and our roofing work comes with a 10-year guarantee. If something we did is not right, we come back and put it right.</p>
 <p>We work on everything from a single slipped slate on a terrace to full re-roofs, new builds, flat roofs and farm buildings. If it keeps the rain out, we do it.</p>
 <p><a class="btn btn-fire" href="#quote">Get a free quote</a></p></div>
 <div class="rv"><div class="strip3" style="grid-template-columns:1fr 1fr">{img(23, "(max-width:680px) 100vw, 25vw")}{img(56, "(max-width:680px) 100vw, 25vw")}{img(2, "(max-width:680px) 100vw, 25vw")}{img(14, "(max-width:680px) 100vw, 25vw")}</div></div>
