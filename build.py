@@ -144,6 +144,7 @@ def header(cur=""):
 NEED = [s["name"] for s in SERVICES] + ["Not sure, need advice"]
 
 
+ICON["google"] = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>'
 ICON["send"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
 ICON["shield"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>'
 ICON["wafill"] = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg>'
@@ -169,7 +170,7 @@ def quote_form(fid, heading="Get your free quote", sub=None, place="", svc=""):
 <button type="submit" class="btn btn-fire btn-submit">{ICON["send"]}<span>Send my free quote request</span></button>
 <button type="button" class="wa-alt" data-send="wa">{ICON["wafill"]} or send it on WhatsApp instead</button>
 <p class="ok" role="status">Thanks! Your request is ready to send. If nothing opened, call or text us on {BIZ["phone_display"]}.</p>
-<p class="note">{ICON["shield"]} Free written quotes · <span class="stars">★★★★★</span> Google reviews · or call <a href="{TEL}">{BIZ["phone_display"]}</a></p>
+<p class="note">{ICON["shield"]} Free written quotes · <a class="gr" href="{BIZ["google_ie"]}" target="_blank" rel="noopener"><span class="gg">{ICON["google"]}</span><span class="stars">★★★★★</span> Google reviews</a> · or call <a href="{TEL}">{BIZ["phone_display"]}</a></p>
 </div>
 </form>'''
 
@@ -292,7 +293,7 @@ def hero(trail, eyebrow, h1, lead, photo, chips=None, extra="", form_h="Get your
     chips = chips or ["Free written quotes", "Open 7 days", "24/7 emergency callouts", "Photos of every job"]
     fresh()
     return f'''<section class="hero dark"><div class="hero-bg">{img(photo, "100vw", eager=True)}</div><div class="wrap">
-<div class="hero-copy">{crumbs_html(trail) if trail else ""}<a class="hero-badge" href="{BIZ["google_ie"]}" target="_blank" rel="noopener"><span class="gg">G</span><span class="stars">★★★★★</span> 5-star rated on Google</a><br><span class="eyebrow">{eyebrow}</span><h1{' class="long"' if len(re.sub("<.*?>","",h1))>34 else ""}>{h1}</h1><p class="lead">{lead}</p>
+<div class="hero-copy">{crumbs_html(trail) if trail else ""}<a class="hero-badge" href="{BIZ["google_ie"]}" target="_blank" rel="noopener"><span class="gg">{ICON["google"]}</span><span class="stars">★★★★★</span> 5-star rated on Google</a><br><span class="eyebrow">{eyebrow}</span><h1{' class="long"' if len(re.sub("<.*?>","",h1))>34 else ""}>{h1}</h1><p class="lead">{lead}</p>
 <div class="cta-row"><a class="btn btn-fire" href="{TEL}">{ICON["phone"]}Call {BIZ["phone_display"]}</a><a class="btn btn-wa" href="{WA}" rel="noopener" target="_blank">{ICON["wa"]}WhatsApp us</a></div>
 <ul class="chips">{"".join("<li>%s</li>" % c for c in chips)}</ul></div>
 <div class="hero-form" id="quote">{quote_form("quote-form", form_h, sub, place, svc)}</div>
@@ -393,7 +394,7 @@ def reviews_section():
     return f'''<section><div class="wrap">
 <div class="sec-head rv"><div><span class="eyebrow">Reviews</span><h2>Do not take <span class="g">our word</span> for it</h2></div><p>We would rather you read what customers wrote themselves, on a page we do not control. Our Google reviews are public.</p></div>
 <div class="rev rv">
-<a href="{BIZ["google_ie"]}" target="_blank" rel="noopener"><span class="gg" aria-hidden="true">G</span><span><span class="stars" aria-label="5 stars">★★★★★</span><b>Read our Google reviews</b><small>Real reviews from real customers →</small></span></a>
+<a href="{BIZ["google_ie"]}" target="_blank" rel="noopener"><span class="gg">{ICON["google"]}</span><span><span class="stars" aria-label="5 stars">★★★★★</span><b>Read our Google reviews</b><small>Real reviews from real customers →</small></span></a>
 </div></div></section>'''
 
 

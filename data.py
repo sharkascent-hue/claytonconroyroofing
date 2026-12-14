@@ -18,7 +18,7 @@ BIZ = {
     "base": "Dublin",
     "hours": "Open 7 days · 24/7 emergency callouts",
     "facebook": "https://www.facebook.com/Conroyroofingltd/",
-    "google_ie": "https://share.google/wp5W2f2srACUzaQn9",
+    "google_ie": "https://share.google/nBi2bK3JlUnL9VIyQ",
     # TODO(client): set to the real domain before launch (used in canonicals + sitemap)
     "site_url": "https://claytonconroyroofing.ie",
     # Web3Forms access key. Leave empty and the form sends by WhatsApp / email instead.
