@@ -249,8 +249,21 @@ def tracking():
     if not ids:
         return ""
     cfg = json.dumps({"ads": BIZ.get("google_ads_id", ""), "form": BIZ.get("ads_label_form", ""), "call": BIZ.get("ads_label_call", ""), "wa": BIZ.get("ads_label_whatsapp", "")})
-    return ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());%swindow.CCR=%s</script>'
-            % (ids[0], "".join('gtag("config","%s");' % i for i in ids), cfg))
+    return ('<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
+            'var ccc=null;try{ccc=localStorage.getItem("cc-consent")}catch(e){}var ccg=ccc==="granted"?"granted":"denied";'
+            'gtag("consent","default",{ad_storage:ccg,ad_user_data:ccg,ad_personalization:"denied",analytics_storage:ccg,wait_for_update:500});'
+            'gtag("js",new Date());%swindow.CCR=%s</script>\n<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
+            % ("".join('gtag("config","%s");' % i for i in ids), cfg, ids[0]))
+
+
+def cookie_banner():
+    if not (BIZ.get("ga4_id") or BIZ.get("google_ads_id")):
+        return ""
+    return ('<div id="ck" class="ck" hidden role="dialog" aria-label="Cookie choice"><p>We use cookies to measure our ads. <a href="/privacy/">Privacy policy</a></p>'
+            '<div><button type="button" data-ck="granted">Accept</button><button type="button" data-ck="denied">Reject</button></div></div>\n'
+            '<script>(function(){var b=document.getElementById("ck");if(!b)return;var v=null;try{v=localStorage.getItem("cc-consent")}catch(e){}if(!v)b.hidden=false;'
+            'b.addEventListener("click",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-ck");if(!k)return;try{localStorage.setItem("cc-consent",k)}catch(e){}'
+            'if(typeof gtag==="function")gtag("consent","update",{ad_storage:k,ad_user_data:k,ad_personalization:"denied",analytics_storage:k});b.hidden=true})})()</script>')
 
 
 def page(url, title, desc, body, ld=None, cur="", prio=0.6, og=None, noindex=False):
@@ -262,6 +275,7 @@ def page(url, title, desc, body, ld=None, cur="", prio=0.6, og=None, noindex=Fal
 <html lang="en-IE">
 <head>
 <meta charset="utf-8">
+{tracking()}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -279,7 +293,6 @@ def page(url, title, desc, body, ld=None, cur="", prio=0.6, og=None, noindex=Fal
 <link rel="stylesheet" href="/assets/site.css?v={VER}">
 <script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/img/*"}}}}]}},"eagerness":"moderate"}}]}}</script>
 <script type="application/ld+json">{ldjson}</script>
-{tracking()}
 </head>
 <body>
 {header(cur)}
@@ -288,6 +301,7 @@ def page(url, title, desc, body, ld=None, cur="", prio=0.6, og=None, noindex=Fal
 </main>
 {footer()}
 <script src="/assets/site.js?v={VER}" defer></script>
+{cookie_banner()}
 </body>
 </html>
 '''
@@ -924,7 +938,7 @@ def build_static():
 <h3>Why we use it</h3><p>Only to reply to your enquiry, prepare a quote and carry out and guarantee any work you ask us to do. We do not sell your details or use them for marketing lists.</p>
 <h3>How long we keep it</h3><p>Enquiries that do not become jobs are deleted within twelve months. Records of completed work are kept for as long as needed for tax, insurance and guarantee purposes.</p>
 <h3>Who sees it</h3><p>Our own team, and service providers who help us run the business such as our email and phone providers. The quote form on this site is delivered to our email through Web3Forms, a form-handling service. If you choose to send it on WhatsApp instead, it is sent from your own WhatsApp account directly to us.</p>
-<h3>Cookies</h3><p>This website does not set advertising or tracking cookies.</p>
+<h3>Cookies</h3><p>We use Google Ads cookies to measure which ads bring enquiries, only if you click Accept on our cookie banner. If you click Reject, no advertising cookies are set. You can change your choice by clearing this site\'s data in your browser.</p>
 <h3>Your rights</h3><p>Under GDPR you can ask to see, correct or delete the information we hold about you. Email <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a>. You also have the right to complain to the Data Protection Commission at dataprotection.ie.</p>
 <p>Last updated {datetime.date.today().strftime("%B %Y")}.</p>
 </div></section>''' + quote_section("Need a roofer?", sid="quote")

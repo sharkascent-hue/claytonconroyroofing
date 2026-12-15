@@ -486,3 +486,13 @@ section.trust{padding:0;background:var(--slate);color:#fff;border-top:1px solid 
 .trust span{display:block;font-size:.82rem;color:var(--mute-d);line-height:1.35}
 @media(max-width:1100px){.trust .wrap{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:680px){.trust .wrap{grid-template-columns:repeat(2,1fr);gap:14px}}
+
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#131518;color:#fff;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.ck[hidden]{display:none}
+.ck p{margin:0}
+.ck a{color:var(--amber);text-decoration:underline}
+.ck div{margin-top:10px;display:flex;gap:8px}
+.ck button{flex:1;padding:11px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.ck button[data-ck=granted]{border:0;background:var(--amber);color:#111}
+.ck button[data-ck=denied]{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff}
+@media(max-width:680px){.ck{bottom:84px}}

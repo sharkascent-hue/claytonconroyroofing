@@ -25,10 +25,10 @@ BIZ = {
     "web3forms_key": "94c68dde-b1dc-4781-897d-d28ab3503288",
     # Google tracking. Leave empty until the IDs exist; nothing loads while they are empty.
     "ga4_id": "",              # e.g. G-XXXXXXXXXX
-    "google_ads_id": "",       # e.g. AW-1234567890
-    "ads_label_form": "",      # conversion label for "quote form sent"
-    "ads_label_call": "",      # conversion label for "tapped call"
-    "ads_label_whatsapp": "",  # conversion label for "tapped WhatsApp"
+    "google_ads_id": "AW-18563636508",       # e.g. AW-1234567890
+    "ads_label_form": "oiUOCNz808wdEJy66pNF",      # conversion label for "quote form sent"
+    "ads_label_call": "85FHCLyG1MwdEJy66pNF",      # conversion label for "tapped call"
+    "ads_label_whatsapp": "A35KCNGP1MwdEJy66pNF",  # conversion label for "tapped WhatsApp"
 }
 
 # ------------------------------------------------------------------ photos
